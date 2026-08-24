@@ -1,0 +1,4 @@
+﻿supplemental_type,found,rows,coverage_ratio,time_aligned,notes,data_type,files_found,rows_loaded,matched_rows,coverage,point_in_time_aligned,merge_method
+market_cap,True,17279310,0.9989894842558715,True,市值表按 date/code 左连接；合并前主行情行数 5799019。,market_cap,1,17279310,5793159,0.9989894842558715,True,left join on date/code
+industry,True,5026,0.9938824135599487,True,行业表按 code 分组，并以 effective_date/ann_date/date 对 date 做 backward asof，避免使用未来行业信息。,industry,1,5026,5763543,0.9938824135599487,True,"merge_asof by code/date, backward"
+stock_info,False,0,1.0,False,未发现独立股票基本信息表；若主行情自身包含 list_date/is_st，则沿用原字段。,stock_info,0,0,5799019,1.0,False,not merged
