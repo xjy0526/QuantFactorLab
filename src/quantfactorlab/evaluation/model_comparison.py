@@ -60,7 +60,7 @@ def compare_models_on_test(
             BacktestResult dictionary keyed by model/factor display name.
     """
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     ensure_output_dirs(config)
     score_cols = list(dict.fromkeys(score_cols))
     if not score_cols:
@@ -181,7 +181,7 @@ def compare_models_on_test(
 def apply_market_cap_filter(df: pd.DataFrame, quantile: float = 0.3) -> pd.DataFrame:
     """Exclude the smallest market-cap quantile within each trading date."""
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     out = df.copy()
     cap_col = (
         "market_cap" if "market_cap" in out.columns else ("log_market_cap" if "log_market_cap" in out.columns else None)
@@ -448,7 +448,7 @@ def run_model_robustness_tests(
 ) -> tuple[pd.DataFrame, dict[str, pd.DataFrame]]:
     """Run final robustness checks without changing training or parameter selection."""
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     ensure_output_dirs(config)
     start = pd.Timestamp(test_start or config.test_start)
     end = pd.Timestamp(test_end or config.test_end)
@@ -618,7 +618,7 @@ def plot_cost_adjusted_top_bottom_comparison(
     fig.tight_layout()
     fig.savefig(path, dpi=160)
     plt.close(fig)
-    logging.getLogger("alpha_coursework").info("Cost-adjusted robustness figure saved to %s", path)
+    logging.getLogger("quantfactorlab").info("Cost-adjusted robustness figure saved to %s", path)
     return path
 
 
@@ -686,7 +686,7 @@ def plot_robustness_metric_comparison(
     fig.tight_layout()
     fig.savefig(path, dpi=160)
     plt.close(fig)
-    logging.getLogger("alpha_coursework").info("Robustness metric comparison figure saved to %s", path)
+    logging.getLogger("quantfactorlab").info("Robustness metric comparison figure saved to %s", path)
     return path
 
 

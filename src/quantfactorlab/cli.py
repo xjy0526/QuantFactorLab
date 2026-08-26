@@ -59,7 +59,7 @@ from quantfactorlab.utils.profiling import PipelineProfiler
 
 
 def main() -> None:
-    """Run the full coursework pipeline.
+    """Run the full quantitative research pipeline.
 
     Inputs:
         Command-line arguments and local files under config.data_root.
@@ -429,7 +429,7 @@ def main() -> None:
                     profile.columns = len(model_card_comparison.columns)
                 if config.model_split_mode == "walk_forward":
                     logger.info(
-                        "Walk-forward mode enabled as a separate analysis; fixed coursework outputs remain unchanged."
+                        "Walk-forward mode enabled as a separate analysis; fixed-split outputs remain unchanged."
                     )
                     run_walk_forward_models(
                         factors_oriented,

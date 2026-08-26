@@ -122,7 +122,7 @@ def discover_data_files(config: Config) -> pd.DataFrame:
         )
 
     files = pd.DataFrame(rows)
-    logging.getLogger("alpha_coursework").info(
+    logging.getLogger("quantfactorlab").info(
         "Data discovery scan_root=%s, include_intraday=%s, preferred_data_subdir=%s, excluded_intraday_like_files=%s",
         scan_root,
         config.include_intraday,
@@ -271,7 +271,7 @@ def load_trading_calendar_dates(config: Config) -> pd.Series:
             if not dates.empty:
                 return dates
         except Exception as exc:
-            logging.getLogger("alpha_coursework").warning("读取交易日历失败，跳过: %s | %s", path, exc)
+            logging.getLogger("quantfactorlab").warning("读取交易日历失败，跳过: %s | %s", path, exc)
 
     return pd.Series(dtype="datetime64[ns]")
 
@@ -305,7 +305,7 @@ def ensure_research_data_coverage(
         A refreshed discovered-file table if Tushare downloaded new data.
     """
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     file_start, file_end = get_file_date_coverage(files)
     actual_start, actual_end = get_content_date_coverage(data_dictionary)
     required_start, required_end, required_source = get_required_coverage_bounds(config)
@@ -376,7 +376,7 @@ def validate_loaded_market_coverage(
 ) -> tuple[pd.Timestamp | pd.NaT, pd.Timestamp | pd.NaT]:
     """Validate actual date coverage from the loaded market table."""
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     if "date" not in market_df.columns:
         raise DataQualityError("主行情表缺少 date 列，请检查字段映射后再执行日期覆盖检查。")
 
@@ -432,7 +432,7 @@ def validate_actual_data_range(df: pd.DataFrame, config: Config) -> tuple[pd.Tim
     not encode dates in their names, or schema inspection may read only samples.
     """
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     if "date" not in df.columns:
         raise DataQualityError("主行情表缺少 date 列，请检查字段映射后再执行日期区间检查。")
 
@@ -520,7 +520,7 @@ def _call_tushare_with_retry(
 ) -> pd.DataFrame:
     """Call one Tushare endpoint with retry and rate-limit sleep."""
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     last_error: Exception | None = None
     for attempt in range(1, config.tushare_retry_count + 1):
         try:
@@ -634,7 +634,7 @@ def _standardize_tushare_daily(raw: pd.DataFrame) -> pd.DataFrame:
 def download_tushare_daily_data(config: Config) -> Path:
     """Download daily A-share OHLCV data from Tushare Pro and cache as parquet."""
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     ensure_output_dirs(config)
     config.data_root.mkdir(parents=True, exist_ok=True)
 
@@ -780,7 +780,7 @@ def read_market_file(path: Path) -> pd.DataFrame:
 def read_market_file_sample(path: Path, nrows: int = 5_000) -> tuple[pd.DataFrame, int | float]:
     """Read a bounded sample for schema inspection without loading huge files."""
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     path = Path(path)
     suffix = path.suffix.lower()
 
@@ -858,7 +858,7 @@ def _read_market_file_sample_impl(
             total_rows = table.num_rows
             return table.slice(0, nrows).to_pandas(), total_rows
         except Exception as exc:
-            logging.getLogger("alpha_coursework").warning(
+            logging.getLogger("quantfactorlab").warning(
                 "pyarrow feather 样本读取失败，降级为 pandas.read_feather: %s | %s",
                 path,
                 exc,
@@ -999,7 +999,7 @@ def _applicable_column_overrides(df: pd.DataFrame, config: Config) -> dict[str, 
 def _ensure_file_roles(files: pd.DataFrame, config: Config) -> pd.DataFrame:
     """Fill missing file roles with bounded sample inspection."""
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     out = files.copy()
     if "file_role" not in out.columns:
         out["file_role"] = "unknown"
@@ -1048,7 +1048,7 @@ def inspect_data_dictionary(
     """
 
     ensure_output_dirs(config)
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
 
     if files.empty:
         raise FileNotFoundError(f"在 DATA_DIR 中没有找到支持的数据文件: {config.data_root}")
@@ -1187,7 +1187,7 @@ def load_raw_market_data(files: pd.DataFrame, config: Config) -> pd.DataFrame:
 
     from quantfactorlab.data.preprocess import aggregate_intraday_to_daily, infer_input_frequency
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     if files.empty:
         raise FileNotFoundError(f"没有可读取的数据文件: {config.data_root}")
 
@@ -1376,7 +1376,7 @@ def load_supplemental_data(
 ) -> dict[str, pd.DataFrame]:
     """Load market_cap, industry, and stock_info tables separately from prices."""
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     files_with_roles = attach_file_roles(files, data_dictionary)
     files_with_roles = _ensure_file_roles(files_with_roles, config)
     supplemental_roles = {"market_cap", "industry", "stock_info"}
@@ -1539,7 +1539,7 @@ def merge_supplemental_data(
     """Left-join supplemental data into the primary market panel and audit coverage."""
 
     ensure_output_dirs(config)
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     market = market_df.copy()
     market["date"] = pd.to_datetime(market["date"], errors="coerce").dt.normalize()
     market["code"] = _standardize_code_values(market["code"])
@@ -1672,7 +1672,7 @@ def merge_supplemental_data(
     audit = pd.DataFrame(audit_rows)
     if not audit.empty:
         # Keep legacy column names for existing report readers while exposing
-        # the clearer coursework-facing names requested in the assignment.
+        # the clearer public field names used by the research pipeline.
         audit["supplemental_type"] = audit["data_type"]
         audit["rows"] = audit["rows_loaded"]
         audit["coverage_ratio"] = audit["coverage"]

@@ -256,7 +256,7 @@ def performance_caption(record: RunRecord) -> str:
     if record.demo_only:
         return "合成 Demo 指标仅用于界面和流水线验证，不支持真实市场有效性结论。"
     if not record.all_audit_checks_passed:
-        return "该 Real run 存在未关闭审计项，表现数字仅供诊断，不建议用于简历或投资决策。"
+        return "该 Real run 存在未关闭审计项，表现数字仅供诊断，不用于公开研究结论或投资决策。"
     return "历史样本外研究结果不构成收益保证；Top-Bottom 主要用于排序能力评价。"
 
 

@@ -56,7 +56,7 @@ def plot_group_excess_curves(result: BacktestResult, config: Config) -> Path:
     fig.tight_layout()
     fig.savefig(path, dpi=160)
     plt.close(fig)
-    logging.getLogger("alpha_coursework").info("Group NAV figure saved to %s", path)
+    logging.getLogger("quantfactorlab").info("Group NAV figure saved to %s", path)
     return path
 
 
@@ -92,7 +92,7 @@ def plot_top_bottom_curve(result: BacktestResult, config: Config) -> Path:
     fig.tight_layout()
     fig.savefig(path, dpi=160)
     plt.close(fig)
-    logging.getLogger("alpha_coursework").info("Top-Bottom NAV figure saved to %s", path)
+    logging.getLogger("quantfactorlab").info("Top-Bottom NAV figure saved to %s", path)
     return path
 
 
@@ -130,7 +130,7 @@ def plot_model_comparison(results: Mapping[str, BacktestResult], config: Config)
     fig.tight_layout()
     fig.savefig(path, dpi=160)
     plt.close(fig)
-    logging.getLogger("alpha_coursework").info("Model Top-Bottom comparison figure saved to %s", path)
+    logging.getLogger("quantfactorlab").info("Model Top-Bottom comparison figure saved to %s", path)
     return path
 
 
@@ -181,14 +181,14 @@ def plot_model_metric_comparison(comparison_df: pd.DataFrame, config: Config) ->
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     fig.savefig(path, dpi=160)
     plt.close(fig)
-    logging.getLogger("alpha_coursework").info("Model metric comparison figure saved to %s", path)
+    logging.getLogger("quantfactorlab").info("Model metric comparison figure saved to %s", path)
     return path
 
 
 def print_model_comparison_conclusions(comparison_df: pd.DataFrame) -> None:
     """Print concise model comparison conclusions to console and log."""
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     valid = comparison_df.loc[comparison_df["error"].fillna("").astype(str).eq("")].copy()
     if valid.empty:
         message = "模型测试集比较无成功结果，无法给出结论。"
@@ -246,7 +246,7 @@ def save_metrics_csv(metrics: pd.DataFrame, filename: str, config: Config) -> Pa
     config.tables_dir.mkdir(parents=True, exist_ok=True)
     path = config.tables_dir / filename
     metrics.to_csv(path, index=False, encoding="utf-8-sig", float_format="%.10g")
-    logging.getLogger("alpha_coursework").info("Metrics CSV saved to %s", path)
+    logging.getLogger("quantfactorlab").info("Metrics CSV saved to %s", path)
     return path
 
 
@@ -298,7 +298,7 @@ def save_backtest_curves(result: BacktestResult, config: Config) -> dict[str, Pa
         daily_stats_path, index_label="date", encoding="utf-8-sig", float_format="%.10g"
     )
 
-    logging.getLogger("alpha_coursework").info(
+    logging.getLogger("quantfactorlab").info(
         "Backtest CSVs saved: returns=%s, metrics=%s, nav=%s, daily_stats=%s",
         returns_path,
         metrics_path,

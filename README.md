@@ -2,12 +2,11 @@
 
 ## A股多因子研究与策略评估平台
 
-QuantFactorLab 是一个基于量化投资课程研究进一步扩展的 A 股多因子研究与策略评估
-平台，覆盖数据质量检查、因子构造、单因子分层回测、多因子建模、交易成本分析、
-稳健性验证和可视化研究工作台。
+QuantFactorLab 是一个 A 股多因子研究与策略评估平台，覆盖数据质量检查、因子构造、
+单因子分层回测、多因子建模、交易成本分析、稳健性验证和可视化研究工作台。
 
-项目保留了原课程研究的 2010-2018 样本范围、20 组分层方法和固定时间切分，又在其上
-增加了数据契约、因子注册表、时点数据合并、防重复滞后、现实交易约束、实验追踪、
+项目采用 2010-2018 样本范围、20 组分层方法和固定时间切分，并提供数据契约、
+因子注册表、时点数据合并、防重复滞后、现实交易约束、实验追踪、
 测试与 CI、Docker 以及 Streamlit 产品界面。公开仓库仅提供完全合成的 Demo 数据；
 真实行情必须由研究者在本地合法接入。
 
@@ -15,7 +14,7 @@ QuantFactorLab 是一个基于量化投资课程研究进一步扩展的 A 股�
 > 市场有效。历史 Real 聚合结果的复权/收益标签一致性审计尚未关闭，因此 README 不展示
 > 其收益、IR 或回撤作为研究结论。
 
-## 招聘者快速浏览
+## 快速浏览
 
 | 阅读时间 | 建议路径 | 可以看到什么 |
 |---|---|---|
@@ -28,7 +27,7 @@ QuantFactorLab 是一个基于量化投资课程研究进一步扩展的 A 股�
 
 | 层次 | 已完成内容 | 结论边界 |
 |---|---|---|
-| 原课程研究 | 本地日频数据、30+ 价量因子、20 组回测、固定时间切分、Ridge 与非线性模型 | 研究口径保留，提交细节移至[课程交付文档](docs/COURSE_SUBMISSION.md) |
+| 固定研究基线 | 本地日频数据、30+ 价量因子、20 组回测、固定时间切分、Ridge 与非线性模型 | 用于保持研究口径一致 |
 | 工程扩展 | 包化架构、数据契约、Provider、Factor Registry、防泄漏测试、artifact、CI 和 Docker | 可由合成 Demo 复现 |
 | 产品扩展 | Streamlit 数据质量、因子、回测、模型、稳健性和运行记录页面 | 只读 artifact，不在 UI 重写研究逻辑 |
 | Demo 数据 | 80 只虚拟股票、360 个交易日、固定随机种子 | 仅用于功能演示，不能外推真实市场 |
@@ -63,7 +62,7 @@ QuantFactorLab 是一个基于量化投资课程研究进一步扩展的 A 股�
 | 基线模型 | 等权、Ridge、非线性模型，共 3 类 |
 | 审计状态 | 60 项通过、16 项警告；不是“全部审计通过” |
 
-Demo 的收益和模型表现不用于简历或真实市场结论。可核验的公开材料包括
+Demo 的收益和模型表现不用于真实市场结论。可核验的公开材料包括
 [`factor_definition.csv`](artifacts/demo-showcase/factor_definition.csv)、
 [`data_quality.json`](artifacts/demo-showcase/data_quality.json) 和
 [`report.md`](artifacts/demo-showcase/report.md)。真实结果重新发布前，必须先关闭
@@ -133,7 +132,7 @@ sequenceDiagram
     Note over S,L: 标签区间为T收盘至T+1收盘
 ```
 
-这一时序沿用原课程 close-to-close 口径。它适合研究排序能力，但不等同于能在 T 日收盘价
+这一时序采用固定的 close-to-close 口径。它适合研究排序能力，但不等同于能在 T 日收盘价
 无摩擦成交；realistic 模式会进一步加入调仓、成交限制和成本。详见
 [SIGNAL_ALIGNMENT.md](docs/SIGNAL_ALIGNMENT.md) 与
 [BACKTEST_METHODOLOGY.md](docs/BACKTEST_METHODOLOGY.md)。
@@ -169,7 +168,7 @@ python -m quantfactorlab --help
 python code.py --help
 ```
 
-`code.py` 仅是向后兼容入口，保留原课程运行方式；新开发建议使用模块入口。
+`code.py` 仅是向后兼容入口；新开发建议使用模块入口。
 
 ## Demo 模式
 
@@ -199,7 +198,7 @@ python -m quantfactorlab \
 
 ```bash
 python -m quantfactorlab \
-  --data-dir "./量化课程数据/data" \
+  --data-dir "<LOCAL_DATA_ROOT>" \
   --strict-data-range \
   --backtest-mode realistic
 ```
@@ -208,7 +207,7 @@ python -m quantfactorlab \
 
 ```bash
 python -m quantfactorlab \
-  --data-dir "./量化课程数据/data/日行情" \
+  --data-dir "<LOCAL_DAILY_DATA_DIR>" \
   --strict-data-range
 ```
 
@@ -245,7 +244,7 @@ Registry 还会根据字段依赖明确说明哪些因子无法计算，而不�
 - 组内和全市场基准均使用当日可交易股票等权收益。
 - 输出组收益、累计超额、Top-Bottom、RankIC、RankIC IR、年化、信息比率、最大回撤、
   胜率、单调性、有效天数和截面规模。
-- `legacy` 保留原课程每日重构口径；`realistic` 单独增加持仓延续、调仓频率和成交限制，
+- `legacy` 保留固定的每日重构口径；`realistic` 单独增加持仓延续、调仓频率和成交限制，
   不覆盖基线结果。
 - Top-Bottom 主要衡量排序能力。A 股个股做空受限，它不是可直接复制的实盘组合。
 
@@ -306,9 +305,8 @@ logs/
 report.md
 ```
 
-原课程 `output/tables/`、`output/figures/` 文件名继续保留，但完整 `output/` 不作为公开
-仓库资产。招聘材料中的任何真实指标都应能追溯到 run_id、CSV、配置和复现命令；当前
-[RESUME_EVIDENCE.md](docs/RESUME_EVIDENCE.md) 对尚未通过审计的数字保留明确占位符。
+兼容输出 `output/tables/`、`output/figures/` 的文件名继续保留，但完整 `output/` 不作为公开
+仓库资产。任何真实指标都应能追溯到 run_id、CSV、配置和复现命令。
 
 ## Streamlit 使用
 
@@ -412,15 +410,12 @@ QuantFactorLab/
 - [已知问题](docs/KNOWN_ISSUES.md)
 - [真实数据运行指南](docs/RUN_WITH_REAL_DATA.md)
 - [最终发布审计](docs/FINAL_RELEASE_CHECKLIST.md)
-- [简历证据边界](docs/RESUME_EVIDENCE.md) 与 [面试指南](docs/INTERVIEW_GUIDE.md)
 - [版本变更记录](CHANGELOG.md)
-- [简历证据卡](docs/RESUME_EVIDENCE.md)
-- [课程背景与交付](docs/COURSE_SUBMISSION.md)
 - [PortfolioPilot 接口规划](docs/PORTFOLIOPILOT_INTEGRATION.md)
 
 ## 数据许可与公开边界
 
-- 不提交未经授权的真实行情、行业、市值和课程原始数据。
+- 不提交未经授权的真实行情、行业、市值和其他原始数据。
 - `data/demo/` 由仓库脚本完全合成，不包含真实证券观测值。
 - `artifacts/demo-showcase/` 只保留聚合 Demo 结果和隐私安全元数据。
 - 真实数据路径和 Token 不写入 manifest、截图、日志或 Git。
@@ -450,19 +445,12 @@ python scripts/public_release_check.py
 
 ## 路线图
 
-1. 关闭 Real 数据复权和收益标签审计，使用干净 commit 重跑并冻结真实证据卡。
+1. 关闭 Real 数据复权和收益标签审计，使用干净 commit 重跑并冻结研究证据。
 2. 补充真实数据许可说明，决定历史诊断图表和 PDF 是否适合公开。
 3. 更新 Streamlit 弃用 API，并增加更清晰的 run 口径兼容提示。
 4. 在不调整测试集参数的前提下扩充分行业、市场状态和调仓频率稳健性。
 5. 研究容量与冲击成本模型、组合约束和可执行 long-only 评价。
 6. 获得 PortfolioPilot 仓库授权后接入 API client、认证、异步任务和结构化 claim 审核。
-
-## 课程背景
-
-本项目起点是量化投资课程中的 A 股本地日频价量多因子研究。原课程要求、正式运行命令、
-Word/PDF 生成和提交检查均保留在 [COURSE_SUBMISSION.md](docs/COURSE_SUBMISSION.md)，不会
-占据主 README 的产品和研究叙事。工程扩展没有改变原课程固定时间切分；新增 Demo、
-realistic 回测、实验追踪和工作台均作为独立扩展明确标注。
 
 ## GitHub 仓库信息建议
 
@@ -475,14 +463,8 @@ realistic 回测、实验追踪和工作台均作为独立扩展明确标注。
 `quantitative-finance` · `factor-investing` · `alpha-research` · `backtesting` ·
 `machine-learning` · `streamlit` · `python` · `a-share` · `financial-data`
 
-## AI 辅助说明
-
-本文代码框架和部分函数实现曾使用 AI 工具辅助生成，但所有研究设计、参数选择、结果解释
-和最终代码均由作者检查、修改和确认。回测中特别对因子滞后和样本外测试进行了处理，以
-降低未来信息风险。
-
 ## 免责声明
 
-本项目仅用于量化研究、工程复现和教学展示，不构成任何投资建议。合成 Demo 不代表真实
+本项目仅用于量化研究和工程复现，不构成任何投资建议。合成 Demo 不代表真实
 市场，历史回测也不保证未来收益。使用真实数据和任何研究结果前，使用者应自行确认数据
 许可、统计口径、交易可行性和风险承受能力。

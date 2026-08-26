@@ -89,7 +89,7 @@ def infer_field_map(
         try:
             columns.extend(json.loads(row.get("columns", "[]")))
         except (TypeError, json.JSONDecodeError) as exc:
-            logging.getLogger("alpha_coursework").warning(
+            logging.getLogger("quantfactorlab").warning(
                 "Skipping malformed data-dictionary columns: file=%s, reason=%s",
                 row.get("file_name", "<unknown>"),
                 exc,
@@ -100,7 +100,7 @@ def infer_field_map(
                 row.get("date_column_candidates", "[]")
             )
         except (TypeError, json.JSONDecodeError) as exc:
-            logging.getLogger("alpha_coursework").warning(
+            logging.getLogger("quantfactorlab").warning(
                 "Ignoring malformed date candidates: file=%s, reason=%s",
                 row.get("file_name", "<unknown>"),
                 exc,
@@ -124,7 +124,7 @@ def validate_field_map(field_map: FieldMap, require_daily_ohlcv: bool = True) ->
     missing_optional = [field for field in OPTIONAL_FIELDS if not mapping.get(field)]
     if missing_optional:
         message = "缺少可降级字段，不中断程序: " + ", ".join(missing_optional)
-        logging.getLogger("alpha_coursework").warning(message)
+        logging.getLogger("quantfactorlab").warning(message)
         warnings.warn(message, RuntimeWarning, stacklevel=2)
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the final Word/PDF report for the quantitative investment coursework."""
+"""Build the final Word/PDF quantitative research report."""
 
 from __future__ import annotations
 
@@ -36,30 +36,23 @@ except ImportError as exc:  # pragma: no cover
 
 
 MISSING_RESULT_TEXT = "该部分结果尚未生成"
-AI_ASSISTANCE_TEXT = (
-    "本文代码框架和部分函数实现曾使用AI工具辅助生成，但所有研究设计、参数选择、"
-    "结果解释和最终代码均由作者检查、修改和确认。回测中特别对因子滞后和样本外测试"
-    "进行了处理，以降低未来信息风险。"
-)
 REPORT_TITLE = "基于A股本地日频价量数据的股票多因子Alpha模型"
 WEST_FONT = "Times New Roman"
 BODY_CN_FONT = "仿宋"
 HEADING_CN_FONT = "黑体"
 DEFAULT_AUTHOR_NAME = "________________"
-DEFAULT_STUDENT_ID = "________________"
 FORBIDDEN_WORDS = ("TODO", "待补充", "待填入", "草稿", "正式提交前", "16.1", "自动生成")
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Build output/report.docx from generated coursework results.")
+    parser = argparse.ArgumentParser(description="Build output/report.docx from generated research results.")
     parser.add_argument("--project-root", default=Path(__file__).resolve().parents[1], type=Path)
     parser.add_argument("--output-dir", default="output", type=Path)
     parser.add_argument("--report-material", default=None, type=Path)
     parser.add_argument("--tables-dir", default=None, type=Path)
     parser.add_argument("--figures-dir", default=None, type=Path)
     parser.add_argument("--output-docx", default=None, type=Path)
-    parser.add_argument("--author-name", default=DEFAULT_AUTHOR_NAME, help="封面姓名；默认留空白填写线。")
-    parser.add_argument("--student-id", default=DEFAULT_STUDENT_ID, help="封面学号；默认留空白填写线。")
+    parser.add_argument("--author-name", default=DEFAULT_AUTHOR_NAME, help="封面作者；默认留空白填写线。")
     parser.add_argument("--skip-pdf", action="store_true", help="只生成 docx，不尝试导出 PDF。")
     return parser.parse_args()
 
@@ -668,9 +661,7 @@ def regenerate_report_figures(tables_dir: Path, figures_dir: Path) -> None:
         plt.close(fig)
 
 
-def add_title_page(
-    document: Document, author_name: str = DEFAULT_AUTHOR_NAME, student_id: str = DEFAULT_STUDENT_ID
-) -> None:
+def add_title_page(document: Document, author_name: str = DEFAULT_AUTHOR_NAME) -> None:
     table = document.add_table(rows=9, cols=1)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.autofit = False
@@ -683,9 +674,7 @@ def add_title_page(
     rows = [
         (0, REPORT_TITLE, 20, True, HEADING_CN_FONT, 32),
         (4, "题目：" + REPORT_TITLE, 14, False, BODY_CN_FONT, 10),
-        (5, f"姓名：{author_name}", 14, False, BODY_CN_FONT, 10),
-        (6, f"学号：{student_id}", 14, False, BODY_CN_FONT, 10),
-        (7, "课程：量化投资", 14, False, BODY_CN_FONT, 10),
+        (6, f"作者：{author_name}", 14, False, BODY_CN_FONT, 10),
         (8, f"日期：{date.today().strftime('%Y年%m月%d日')}", 14, False, BODY_CN_FONT, 10),
     ]
     for row_idx, text, size, bold, east_asia, after in rows:
@@ -721,9 +710,7 @@ def build_report_docx(
     output_docx: Path,
     export_pdf: bool = True,
     author_name: str = DEFAULT_AUTHOR_NAME,
-    student_id: str = DEFAULT_STUDENT_ID,
 ) -> Path:
-    sections = read_report_sections(report_material)
     output_docx.parent.mkdir(parents=True, exist_ok=True)
     regenerate_report_figures(tables_dir, figures_dir)
 
@@ -764,9 +751,9 @@ def build_report_docx(
     configure_section(document.sections[0], "portrait")
     document.sections[0].different_first_page_header_footer = True
     document.core_properties.title = REPORT_TITLE
-    document.core_properties.subject = "量化投资课程作业"
+    document.core_properties.subject = "A股多因子量化研究"
 
-    add_title_page(document, author_name=author_name, student_id=student_id)
+    add_title_page(document, author_name=author_name)
     body_section = document.add_section(WD_SECTION.NEW_PAGE)
     configure_section(body_section, "portrait")
     set_page_number_start(body_section, 1)
@@ -1137,11 +1124,7 @@ def build_report_docx(
         "和行业分组进一步检验因子稳定性；第三，加入容量、冲击成本、开盘成交约束和卖空约束，使研究更接近真实组合管理。",
     )
 
-    add_heading(document, "十一、AI辅助说明", level=1)
-    ai_section = section_text(sections, "AI辅助说明")
-    add_paragraphs(document, ai_section if ai_section != MISSING_RESULT_TEXT else AI_ASSISTANCE_TEXT)
-
-    add_heading(document, "十二、源代码说明", level=1)
+    add_heading(document, "十一、源代码说明", level=1)
     add_body_paragraph(
         document,
         "项目采用src目录下的模块化结构，分别实现配置、数据读取、字段识别、数据预处理、因子计算、"
@@ -1264,7 +1247,6 @@ def main() -> None:
         output_docx=output_docx,
         export_pdf=not args.skip_pdf,
         author_name=args.author_name,
-        student_id=args.student_id,
     )
     print(f"Word报告已生成: {path}")
     print(f"同步文件已生成: {output_docx.parent / 'report_draft.docx'}")

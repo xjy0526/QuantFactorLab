@@ -2,7 +2,7 @@
 
 本文描述 `upgrade/quantfactorlab-v1` 分支在 2026-08-26 的模块化实现。根目录
 `code.py` 仅保留为兼容入口；研究逻辑位于 `src/quantfactorlab/`。本文记录的是
-当前可执行行为，不重新定义因子公式、课程时间切分或标签口径。
+当前可执行行为，不重新定义因子公式、固定时间切分或标签口径。
 
 ## 1. 目录结构
 
@@ -52,7 +52,7 @@ AST 静态统计显示，`src/quantfactorlab/` 当前包含 73 个 Python 文件
 | `factors/price_volume.py` | 兼容原公式的价量因子入口 | `compute_price_volume_factors` |
 | `factors/alignment.py` | 唯一滞后层、重复滞后保护和审计样例 | `SignalAlignmentPolicy`, `apply_factor_lag_once` |
 | `factors/preprocess.py` | MAD、填充、截面标准化和中性化 | `preprocess_factors` |
-| `backtest/grouping.py` | 原课程 20 组分层回测 | `run_single_factor_group_backtest` |
+| `backtest/grouping.py` | legacy 20 组分层回测 | `run_single_factor_group_backtest` |
 | `backtest/realistic.py` | 调仓、成交限制和持仓延续 | `run_realistic_group_backtest` |
 | `backtest/costs.py` | 换手、佣金、滑点和印花税 | `TransactionCostConfig` |
 | `backtest/audit.py` | 偏差与口径证据检查 | `BacktestAuditReport` |
@@ -113,7 +113,7 @@ flowchart TD
 | 测试集 | 2017-01-01 至 2018-12-31 | 最终一次模型和稳健性评价 |
 
 合成 Demo 使用自身日期范围验证工程链路，不替代上述真实研究口径，也不能用于陈述
-真实 A 股表现。可选 walk-forward 是附加分析，不覆盖固定课程切分结果。
+真实 A 股表现。可选 walk-forward 是附加分析，不覆盖固定切分结果。
 
 ## 5. 信号与收益日期
 
@@ -142,7 +142,7 @@ DataFrame attribute 会标记已应用策略，重复调用会抛出 `SignalAlig
 - 无行业时间字段时只能静态按 `code` 合并，审计表必须标记无法完整时点对齐。
 - `is_tradable` 综合有效价格、有效成交、ST、停牌和新股状态；字段缺失时按文档化
   规则降级并告警。
-- 涨跌停和停牌的真实成交处理属于 realistic 模式；legacy 模式保留课程基线行为。
+- 涨跌停和停牌的真实成交处理属于 realistic 模式；legacy 模式保留基线行为。
 - `Top-Bottom` 是因子排序研究指标，受 A 股个股做空限制，不等同于可直接交易策略。
 
 ## 7. 模型与 Fallback
@@ -158,7 +158,7 @@ DataFrame attribute 会标记已应用策略，重复调用会抛出 `SignalAlig
 - Streamlit 只读取 artifact，不在 UI 中复制因子、回测或训练逻辑。
 - `demo-showcase` 是完全合成的功能演示；其数值不能作为真实市场结论。
 - 历史 Real 聚合图表仍可用于诊断，但在复权/收益标签一致性审计关闭前不能作为已验证
-  业绩或简历证据。当前边界见 [KNOWN_ISSUES.md](KNOWN_ISSUES.md)。
+  业绩或有效性证据。当前边界见 [KNOWN_ISSUES.md](KNOWN_ISSUES.md)。
 
 ## 9. 兼容入口
 
@@ -167,5 +167,5 @@ python code.py --help
 python -m quantfactorlab --help
 ```
 
-两者使用同一 CLI。`code.py` 暂不删除，以兼容课程提交和既有命令；新代码应直接导入
+两者使用同一 CLI。`code.py` 暂不删除，以兼容既有命令；新代码应直接导入
 `quantfactorlab` 包。

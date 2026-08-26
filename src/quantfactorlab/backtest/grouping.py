@@ -37,7 +37,7 @@ def assign_factor_groups(
         Integer Series indexed by (date, symbol). Group labels run from 1 to 20.
     """
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     score_series = _as_panel_series(scores.dropna(), "score")
     n_groups = config.n_groups
     group_pieces: list[pd.Series] = []
@@ -131,7 +131,7 @@ def run_group_backtest(
         cumulative excess curves, top-bottom return series, and metrics.
     """
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     n_groups = config.n_groups
 
     score_series = _as_panel_series(scores, name).rename("factor")

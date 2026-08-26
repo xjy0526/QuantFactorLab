@@ -587,11 +587,11 @@ def setup_logging(config: Config) -> logging.Logger:
         config: Runtime paths and log directory.
 
     Outputs:
-        A configured logger named "alpha_coursework".
+        A configured logger named "quantfactorlab".
     """
 
     ensure_output_dirs(config)
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     logger.setLevel(logging.INFO)
     logger.propagate = False
 

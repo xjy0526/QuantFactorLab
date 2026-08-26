@@ -30,7 +30,7 @@ def _read_result_csv(config: Config, filename: str) -> pd.DataFrame | None:
     try:
         return pd.read_csv(path)
     except Exception as exc:
-        logging.getLogger("alpha_coursework").warning("Failed to read %s: %s", path, exc)
+        logging.getLogger("quantfactorlab").warning("Failed to read %s: %s", path, exc)
         return None
 
 
@@ -376,7 +376,7 @@ def _daily_data_rationale_text() -> str:
             "- 本地数据可能同时包含日频行情和分钟级行情，因此需要先通过数据字典识别文件角色，再决定主研究数据源。",
             "- 本文主研究区间为 2010-01-01 至 2018-12-31，训练、验证和测试均围绕这一完整区间展开。",
             "- 若分钟数据只覆盖 2016-2018，则无法覆盖训练期 2010-2015，不适合作为主模型数据；否则会造成样本期不一致。",
-            "- 日频开高低收、成交量、成交额、换手率等价量字段已经可以构造动量、反转、波动率、流动性和量价关系等多类因子，能够满足课程作业对多因子 Alpha 模型的要求。",
+            "- 日频开高低收、成交量、成交额、换手率等价量字段可以构造动量、反转、波动率、流动性和量价关系等多类因子，满足本研究的多因子 Alpha 建模需要。",
             "- 因此本文以本地日频数据作为正式研究路径，分钟数据仅作为后续拓展方向，例如构造日内流动性或微观结构因子。",
         ]
     )
@@ -485,9 +485,9 @@ def _research_replication_note_text() -> str:
     return "\n".join(
         [
             "- 本文参考短周期价量因子的研究框架，但并非逐项复刻某一篇研报的全部数据、股票池、指数基准和交易约束。",
-            "- 由于课程作业要求使用本地数据，本文根据本地字段可得性自主构造可复现的价量因子，并通过字段自动识别适配不同数据源。",
+            "- 本文根据本地字段可得性自主构造可复现的价量因子，并通过字段自动识别适配不同数据源。",
             "- 因子逻辑、计算公式、样本过滤、方向处理和模型训练流程均在报告正文、结果表和代码中给出，便于复核和复现实证结果。",
-            "- 这种处理更强调课程场景下的完整研究流程：数据字典浏览、避免未来信息、样本外测试、多模型比较和稳健性检验。",
+            "- 这种处理强调完整研究流程：数据字典浏览、避免未来信息、样本外测试、多模型比较和稳健性检验。",
         ]
     )
 
@@ -549,7 +549,7 @@ def generate_report_material(config: Config) -> Path:
     """
 
     ensure_output_dirs(config)
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
 
     data_dictionary = _read_result_csv(config, "data_dictionary.csv")
     factor_definition = _read_result_csv(config, "factor_definition.csv")
@@ -614,7 +614,7 @@ def generate_report_material(config: Config) -> Path:
         corr_text = f"因子相关性矩阵已生成，维度约为 {factor_corr.shape[0]} 行 x {factor_corr.shape[1]} 列，详见 `output/tables/factor_corr.csv`。"
 
     lines = [
-        "# 量化投资课程作业报告素材",
+        "# A股多因子研究报告素材",
         "",
         "## 1. 数据概况",
         _summarize_data_overview(data_dictionary),
@@ -706,9 +706,6 @@ def generate_report_material(config: Config) -> Path:
         f"- model_prediction_metrics.csv：{_result_status(model_prediction_metrics)}",
         f"- model_backtest_comparison.csv：{_result_status(model_backtest_comparison)}",
         f"- model_backtest_comparison_robust.csv：{_result_status(model_backtest_comparison_robust)}",
-        "",
-        "## 23. AI辅助说明",
-        "本文代码框架和部分函数实现曾使用AI工具辅助生成，但所有研究设计、参数选择、结果解释和最终代码均由作者检查、修改和确认。回测中特别对因子滞后和样本外测试进行了处理，以降低未来信息风险。",
         "",
     ]
 
@@ -952,9 +949,9 @@ def _docx_core_properties() -> str:
   xmlns:dcterms="http://purl.org/dc/terms/"
   xmlns:dcmitype="http://purl.org/dc/dcmitype/"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <dc:title>量化投资课程作业报告</dc:title>
-  <dc:creator>quantum project</dc:creator>
-  <cp:lastModifiedBy>quantum project</cp:lastModifiedBy>
+  <dc:title>A股多因子量化研究报告</dc:title>
+  <dc:creator>QuantFactorLab</dc:creator>
+  <cp:lastModifiedBy>QuantFactorLab</cp:lastModifiedBy>
   <dcterms:created xsi:type="dcterms:W3CDTF">{timestamp}</dcterms:created>
   <dcterms:modified xsi:type="dcterms:W3CDTF">{timestamp}</dcterms:modified>
 </cp:coreProperties>"""
@@ -995,7 +992,7 @@ def build_report_docx(config: Config) -> Path:
     """Build a Word report from report_material.md, tables, and figures."""
 
     ensure_output_dirs(config)
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     report_material_path = config.output_dir / "report_material.md"
     if not report_material_path.exists():
         generate_report_material(config)
@@ -1003,7 +1000,7 @@ def build_report_docx(config: Config) -> Path:
     script_path = config.project_root / "scripts" / "build_report_docx.py"
     if script_path.exists():
         try:
-            spec = importlib.util.spec_from_file_location("coursework_report_docx_builder", script_path)
+            spec = importlib.util.spec_from_file_location("quant_research_docx_builder", script_path)
             if spec is not None and spec.loader is not None:
                 module = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(module)
@@ -1024,10 +1021,7 @@ def build_report_docx(config: Config) -> Path:
     image_rels: list[dict[str, str]] = []
     parts: list[str] = [
         _docx_heading("基于A股本地日频价量数据的股票多因子Alpha模型", level=0),
-        _docx_paragraph("课题：基于A股本地日频价量数据的股票多因子Alpha模型"),
-        _docx_paragraph("姓名：________________"),
-        _docx_paragraph("学号：________________"),
-        _docx_paragraph("课程：量化投资"),
+        _docx_paragraph("主题：基于A股本地日频价量数据的股票多因子Alpha模型"),
         _docx_paragraph(""),
         _docx_heading("摘要", level=1),
         _docx_paragraph(
@@ -1036,7 +1030,7 @@ def build_report_docx(config: Config) -> Path:
         ),
         _docx_heading("课题说明与研究目标", level=1),
         _docx_paragraph(
-            "本课程作业的目标是在2010-2018年研究区间内，使用本地A股行情数据完成一个可复现的多因子Alpha研究流程。"
+            "本研究的目标是在2010-2018年研究区间内，使用本地A股行情数据完成一个可复现的多因子Alpha研究流程。"
             "核心任务包括数据读取、字段识别、因子构造、单因子评价、因子筛选、多因子建模、测试集比较和报告素材汇总。"
         ),
         _docx_heading("数据说明与预处理", level=1),
@@ -1141,8 +1135,6 @@ def build_report_docx(config: Config) -> Path:
                 "第二，进一步检验因子在不同市场状态、不同市值分组和不同行业中的稳定性；第三，加入容量、冲击成本、停牌和涨跌停不可交易约束，"
                 "使回测更接近真实组合管理场景。"
             ),
-            _docx_heading("AI辅助说明", level=1),
-            *_docx_markdown_block(_section_text(sections, "AI辅助说明")),
             _docx_heading("源代码说明", level=1),
             _docx_paragraph(
                 "项目核心代码采用 src/quantfactorlab 下的模块化结构，分别实现配置、数据、因子、回测、模型、评价与报告功能；"
@@ -1179,22 +1171,20 @@ def _read_docx_text_for_check(path: Path) -> str:
         with zipfile.ZipFile(path) as docx_zip:
             xml = docx_zip.read("word/document.xml").decode("utf-8", errors="ignore")
     except (OSError, KeyError, zipfile.BadZipFile) as exc:
-        logging.getLogger("alpha_coursework").warning("Word 报告文本检查失败: %s | %s", path, exc)
+        logging.getLogger("quantfactorlab").warning("Word 报告文本检查失败: %s | %s", path, exc)
         return ""
     return html.unescape(re.sub(r"<[^>]+>", "", xml))
 
 
 def final_checklist(config: Config) -> Path:
-    """Write a final submission checklist for the required coursework files."""
+    """Write a final research-output checklist."""
 
     ensure_output_dirs(config)
     project_root = config.project_root
-    report_material_path = config.output_dir / "report_material.md"
     report_docx_path = config.output_dir / "report.docx"
     report_pdf_path = config.output_dir / "report.pdf"
     checklist_path = config.output_dir / "final_submission_checklist.txt"
 
-    ai_text = report_material_path.read_text(encoding="utf-8", errors="ignore") if report_material_path.exists() else ""
     docx_text = _read_docx_text_for_check(report_docx_path)
     code_path = project_root / "code.py"
     source_paths = [code_path, *sorted((project_root / "src" / "quantfactorlab").rglob("*.py"))]
@@ -1220,8 +1210,6 @@ def final_checklist(config: Config) -> Path:
         "final_checklist",
     )
     missing_code_tokens = [token for token in required_code_tokens if token not in code_text]
-    report_material_has_ai = "AI辅助说明" in ai_text and "AI工具辅助生成" in ai_text
-    report_docx_has_ai = "AI辅助说明" in docx_text and "AI工具辅助生成" in docx_text
     checks = [
         ("code.py 是否存在", code_path, code_path.exists()),
         ("report.docx 是否存在", report_docx_path, report_docx_path.exists()),
@@ -1246,8 +1234,6 @@ def final_checklist(config: Config) -> Path:
             config.tables_dir / "factor_direction.csv",
             (config.tables_dir / "factor_direction.csv").exists(),
         ),
-        ("report_material.md 是否含 AI辅助说明", report_material_path, report_material_has_ai),
-        ("report.docx 是否含 AI辅助说明", report_docx_path, report_docx_has_ai),
         ("报告占位和草稿类字样检查", report_docx_path, len(forbidden_hits) == 0),
         (
             "项目源码是否包含因子方向和稳健性等模块",
@@ -1257,12 +1243,7 @@ def final_checklist(config: Config) -> Path:
     ]
 
     lines = [
-        "量化投资课程作业最终提交检查清单",
-        "",
-        "课程要求提交结构：",
-        "学号+姓名/",
-        "├── report.docx 或 report.pdf",
-        "└── code.py 或 code.ipynb",
+        "QuantFactorLab 研究输出检查清单",
         "",
         "本项目已生成的建议文件：",
         f"- Word报告：{report_docx_path}",
@@ -1289,19 +1270,18 @@ def final_checklist(config: Config) -> Path:
     lines.extend(
         [
             "",
-            "提交建议：",
-            "- 建立“学号+姓名”文件夹，并放入最终 report 文件和 code.py。",
-            "- 检查 Word 中图片、表格、页码、姓名学号和参考说明是否排版完整。",
-            "- 本脚本不自动压缩文件，也不写死学号姓名。",
+            "发布建议：",
+            "- 检查 Word 中图片、表格、页码和参考说明是否排版完整。",
+            "- 不发布原始行情、访问凭据或完整中间结果。",
         ]
     )
 
     checklist_path.write_text("\n".join(lines), encoding="utf-8")
-    logging.getLogger("alpha_coursework").info("Final submission checklist saved to %s", checklist_path)
+    logging.getLogger("quantfactorlab").info("Final submission checklist saved to %s", checklist_path)
     return checklist_path
 
 
 def final_submission_checklist(config: Config) -> Path:
-    """Alias kept for coursework wording; writes the same final checklist."""
+    """Backward-compatible alias for the research-output checklist."""
 
     return final_checklist(config)

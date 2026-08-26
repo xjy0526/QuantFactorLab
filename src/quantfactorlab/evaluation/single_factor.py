@@ -57,7 +57,7 @@ def evaluate_single_factor_batch(
             Screened factor list, using train/validation information only.
     """
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     config.tables_dir.mkdir(parents=True, exist_ok=True)
     config.figure_dir.mkdir(parents=True, exist_ok=True)
 
@@ -242,7 +242,7 @@ def _plot_metric_bar(
     fig.tight_layout()
     fig.savefig(path, dpi=160)
     plt.close(fig)
-    logging.getLogger("alpha_coursework").info("Factor summary bar chart saved to %s", path)
+    logging.getLogger("quantfactorlab").info("Factor summary bar chart saved to %s", path)
     return path
 
 
@@ -290,7 +290,7 @@ def compute_factor_corr_matrix(
 ) -> pd.DataFrame:
     """Compute factor correlation matrix using training-period data only."""
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     factor_cols = list(dict.fromkeys(factor_cols))
     if processed_df.empty:
         logger.warning("Training data is empty; factor correlation matrix will be all NaN.")
@@ -356,7 +356,7 @@ def plot_factor_corr_heatmap(factor_corr: pd.DataFrame, config: Config) -> Path:
     fig.tight_layout()
     fig.savefig(path, dpi=160)
     plt.close(fig)
-    logging.getLogger("alpha_coursework").info("Factor correlation heatmap saved to %s", path)
+    logging.getLogger("quantfactorlab").info("Factor correlation heatmap saved to %s", path)
     return path
 
 
@@ -373,7 +373,7 @@ def select_factors_from_summary(
 ) -> list[str]:
     """Select factors using validation metrics and training correlations only."""
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     if summary_df.empty:
         return []
 
@@ -541,7 +541,7 @@ def determine_factor_directions(
         ensure_output_dirs(config)
         output_path = config.tables_dir / "factor_direction.csv"
         direction_df.to_csv(output_path, index=False, encoding="utf-8-sig", float_format="%.10g")
-        logging.getLogger("alpha_coursework").info(
+        logging.getLogger("quantfactorlab").info(
             "Factor directions saved to %s. Negative directions are flipped before model training and test backtests.",
             output_path,
         )
@@ -586,7 +586,7 @@ def apply_factor_directions(
         oriented[oriented_col] = direction * pd.to_numeric(oriented[factor], errors="coerce")
         oriented_cols.append(oriented_col)
 
-    logging.getLogger("alpha_coursework").info(
+    logging.getLogger("quantfactorlab").info(
         "Applied factor directions to %s factors; oriented columns use prefix oriented_.",
         len(oriented_cols),
     )
@@ -628,7 +628,7 @@ def save_selected_factors(
     selected_df = pd.DataFrame(rows, columns=columns)
     output_path = config.tables_dir / "selected_factors.csv"
     selected_df.to_csv(output_path, index=False, encoding="utf-8-sig", float_format="%.10g")
-    logging.getLogger("alpha_coursework").info(
+    logging.getLogger("quantfactorlab").info(
         "Selected oriented factors saved to %s: %s",
         output_path,
         selected_df["oriented_factor_name"].tolist() if not selected_df.empty else [],

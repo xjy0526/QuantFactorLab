@@ -299,7 +299,7 @@ class FactorRegistry:
         if missing and strict_dependencies:
             raise DataSchemaError(f"因子依赖字段缺失: {missing}")
         if missing:
-            logging.getLogger("alpha_coursework").warning("Skipping factors with unavailable dependencies: %s", missing)
+            logging.getLogger("quantfactorlab").warning("Skipping factors with unavailable dependencies: %s", missing)
             selected = [spec for spec in selected if spec.name not in missing]
         if not selected:
             raise DataSchemaError("没有满足依赖条件的可计算因子。")
@@ -360,7 +360,7 @@ class FactorRegistry:
         return path
 
     def write_catalog(self, path: Path) -> Path:
-        """Generate a recruiter-readable Markdown factor catalog."""
+        """Generate a readable Markdown factor catalog."""
 
         path.parent.mkdir(parents=True, exist_ok=True)
         lines = [

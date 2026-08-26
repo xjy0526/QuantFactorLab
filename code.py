@@ -2,7 +2,7 @@
 """Backward-compatible entry point for the QuantFactorLab research pipeline.
 
 The implementation lives in ``src/quantfactorlab``. Keeping this small entry
-point preserves the original coursework command::
+point preserves the original command::
 
     python code.py --data-dir PATH --strict-data-range
 """

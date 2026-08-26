@@ -25,7 +25,7 @@ def evaluate_models_on_common_universe(
 ) -> pd.DataFrame:
     """Compare fixed test scores under identical universe, costs, and trading rules."""
 
-    logger = logger or logging.getLogger("alpha_coursework")
+    logger = logger or logging.getLogger("quantfactorlab")
     model_score_cols = [
         column for column in ("equal_weight_score", "linear_score", "nonlinear_score") if column in model_scores.columns
     ]

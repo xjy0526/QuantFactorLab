@@ -67,7 +67,7 @@ def lag_factors_for_prediction(factors: pd.DataFrame, config: Config) -> pd.Data
         come from factors computed no later than date T.
     """
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     panel = _ensure_panel_index(factors)
     if isinstance(panel, pd.Series):
         panel = panel.to_frame()
@@ -128,7 +128,7 @@ def winsorize_cross_section(features: pd.DataFrame, config: Config) -> pd.DataFr
             output.iloc[idx, output.columns.get_loc(column)] = values.clip(lower, upper).to_numpy()
 
     if warning_rows:
-        logging.getLogger("alpha_coursework").warning(
+        logging.getLogger("quantfactorlab").warning(
             "MAD winsorization skipped %s date-factor slices due to valid samples < %s.",
             len(warning_rows),
             min_count,
@@ -618,7 +618,7 @@ class FactorPreprocessPipeline:
     ) -> tuple[pd.DataFrame, list[dict[str, Any]], list[dict[str, Any]]]:
         """Run enabled stages and return processed data, warnings, and stage stats."""
 
-        logger = logging.getLogger("alpha_coursework")
+        logger = logging.getLogger("quantfactorlab")
         processed = _coerce_standard_columns(raw_factor_df.copy())
         processed = processed.sort_values(["code", "date"]).reset_index(drop=True)
         cols = list(factor_cols)
@@ -745,7 +745,7 @@ def preprocess_factors(
             Factor columns that were processed.
     """
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     if not factor_cols:
         raise ValueError("factor_cols 为空，无法进行因子预处理。")
 

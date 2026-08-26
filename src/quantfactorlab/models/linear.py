@@ -162,7 +162,7 @@ def train_ridge_model(
         else pd.Series(dtype=float, name="linear_score")
     )
 
-    logging.getLogger("alpha_coursework").info("Trained Ridge model with params=%s", model.selected_params)
+    logging.getLogger("quantfactorlab").info("Trained Ridge model with params=%s", model.selected_params)
     return ModelResult(
         name="ridge",
         estimator=model,

@@ -55,7 +55,7 @@ def prepare_model_data(
         filled by 0 after requiring most factors to be present, plus model_target.
     """
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     selected_factors = list(dict.fromkeys(selected_factors))
     if not selected_factors:
         raise ModelTrainingError("selected_factors 为空；请先在训练/验证集完成因子筛选。")
