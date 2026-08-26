@@ -47,6 +47,7 @@ def test_industry_uses_later_of_announcement_and_effective_date(tmp_path: Path) 
     """A reclassification is unavailable until both effective and announced."""
 
     market = _market(["2020-01-02", "2020-01-06", "2020-01-10", "2020-01-13"])
+    market["date"] = market["date"].astype("datetime64[us]")
     industry = pd.DataFrame(
         {
             "code": ["000001", "000001"],
@@ -63,6 +64,7 @@ def test_market_cap_uses_strictly_prior_record(tmp_path: Path) -> None:
     """Same-day and future market-cap records are not visible."""
 
     market = _market(["2020-01-02", "2020-01-03", "2020-01-06"])
+    market["date"] = market["date"].astype("datetime64[us]")
     cap = pd.DataFrame(
         {
             "date": pd.to_datetime(["2020-01-02", "2020-01-03", "2020-01-07"]),

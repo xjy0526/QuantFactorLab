@@ -1458,10 +1458,12 @@ def _merge_industry_asof(market: pd.DataFrame, industry: pd.DataFrame) -> pd.Ser
     """Point-in-time industry merge by code/date using backward asof."""
 
     left = market[["date", "code"]].copy()
+    left["date"] = pd.to_datetime(left["date"], errors="coerce").astype("datetime64[ns]")
     left["__row_id"] = np.arange(len(left))
     right = (
         industry[["code", "industry", "available_date"]].dropna(subset=["code", "industry", "available_date"]).copy()
     )
+    right["available_date"] = pd.to_datetime(right["available_date"], errors="coerce").astype("datetime64[ns]")
     if right.empty:
         return pd.Series(pd.NA, index=market.index, dtype="object")
 
@@ -1499,8 +1501,10 @@ def _merge_market_cap_asof(market: pd.DataFrame, market_cap: pd.DataFrame) -> pd
     """Use only the latest market capitalization strictly before each trading date."""
 
     left = market[["date", "code"]].copy()
+    left["date"] = pd.to_datetime(left["date"], errors="coerce").astype("datetime64[ns]")
     left["__row_id"] = np.arange(len(left))
-    right = market_cap[["date", "code", "market_cap"]].dropna(subset=["date", "code", "market_cap"])
+    right = market_cap[["date", "code", "market_cap"]].dropna(subset=["date", "code", "market_cap"]).copy()
+    right["date"] = pd.to_datetime(right["date"], errors="coerce").astype("datetime64[ns]")
     merged_parts: list[pd.DataFrame] = []
     right_groups = {code: part.sort_values("date") for code, part in right.groupby("code", sort=False)}
     for code, left_part in left.groupby("code", sort=False):
