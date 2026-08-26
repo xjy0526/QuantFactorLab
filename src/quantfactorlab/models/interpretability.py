@@ -109,7 +109,7 @@ def find_high_correlation_groups(correlation: pd.DataFrame, threshold: float = 0
     adjacency: dict[str, set[str]] = {column: set() for column in columns}
     for left_index, left in enumerate(columns):
         for right in columns[left_index + 1 :]:
-            value = correlation.at[left, right]
+            value = cast(float, correlation.at[left, right])
             if pd.notna(value) and abs(float(value)) > threshold:
                 adjacency[left].add(right)
                 adjacency[right].add(left)

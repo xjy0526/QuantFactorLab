@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 import logging
 import os
@@ -622,7 +623,7 @@ def load_yaml_config(path: Path) -> dict[str, Any]:
 
     text = path.read_text(encoding="utf-8")
     try:
-        import yaml  # type: ignore[import-untyped]
+        yaml = importlib.import_module("yaml")
     except ImportError:
         try:
             loaded = json.loads(text)

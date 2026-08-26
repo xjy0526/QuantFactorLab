@@ -46,7 +46,7 @@ def classify_market_regime(benchmark_returns: pd.Series, window: int = 60, thres
     """Classify bull/bear/sideways using trailing benchmark wealth only."""
 
     trailing = (1.0 + benchmark_returns.fillna(0.0)).rolling(window, min_periods=window).apply(np.prod, raw=True) - 1.0
-    regime_values = np.full(len(trailing), "sideways", dtype=object)
+    regime_values: np.ndarray = np.full(len(trailing), "sideways", dtype=object)
     regime_values[(trailing > threshold).to_numpy()] = "bull"
     regime_values[(trailing < -threshold).to_numpy()] = "bear"
     regime_values[trailing.isna().to_numpy()] = None
