@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main, upgrade/quantfactorlab-v1]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install base, test, report, and app dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,app,report,service]"
+      - name: Static checks
+        run: |
+          python -m ruff check .
+          python -m ruff format --check src tests app service scripts code.py
+          python -m mypy
+      - name: Tests and coverage
+        run: |
+          python -m pytest --cov=quantfactorlab --cov-report=term-missing --cov-report=xml --cov-fail-under=55
+          python -m coverage report --include='*/data/schema.py,*/data/mapping.py,*/data/filters.py,*/factors/core.py,*/factors/alignment.py,*/factors/preprocess.py,*/factors/registry.py,*/backtest/metrics.py,*/backtest/costs.py,*/backtest/realistic.py,*/models/base.py,*/models/baseline.py,*/models/linear.py,*/models/nonlinear.py,*/models/leakage.py' --fail-under=75
+      - name: Verify documented entry points
+        run: |
+          python code.py --help
+          python -m quantfactorlab --help
+          python scripts/generate_synthetic_market.py --help
+          python -m streamlit version
+      - name: Generate clean Demo data
+        if: matrix.python-version == '3.11'
+        run: >-
+          python scripts/generate_synthetic_market.py
+          --output-dir /tmp/quantfactorlab-demo
+          --stocks 80 --days 360 --seed 20260826
+      - name: Run full Demo smoke pipeline
+        if: matrix.python-version == '3.11'
+        run: >-
+          python -m quantfactorlab
+          --config configs/demo.yaml
+          --data-dir /tmp/quantfactorlab-demo
+          --output-dir /tmp/quantfactorlab-output
+          --run-id ci-demo-py311
+          --backtest-mode realistic
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: quality-and-tests
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image without private data
+        run: docker build --tag quantfactorlab:ci .
+      - name: Verify container CLI
+        run: docker run --rm quantfactorlab:ci python -m quantfactorlab --help
+      - name: Verify container Streamlit health
+        run: |
+          docker run --detach --name quantfactorlab-ci --publish 8501:8501 \
+            --volume "$PWD/artifacts:/workspace/artifacts:ro" quantfactorlab:ci
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8501/_stcore/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs quantfactorlab-ci
+          exit 1

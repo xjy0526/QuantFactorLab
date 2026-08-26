@@ -1,0 +1,80 @@
+{
+  "field_mapping": {
+    "date": "trade_date",
+    "code": "stock_code",
+    "open": "open_price",
+    "high": "high_price",
+    "low": "low_price",
+    "close": "close_price",
+    "pre_close": "prev_close",
+    "volume": "vol",
+    "amount": "turnover_value",
+    "turnover": "turnover_rate",
+    "is_st": "is_st",
+    "is_suspended": "is_suspended",
+    "list_date": "list_date",
+    "limit_up": "limit_up",
+    "limit_down": "limit_down"
+  },
+  "tradable_count": 2967,
+  "factor_count": 36,
+  "probe_date": "2015-12-10",
+  "factor_probe": {
+    "mom_5": 0.008898673038000737,
+    "mom_10": 0.023444652913383157,
+    "mom_20": 0.02749512701756407,
+    "neg_vol_10": -0.0007459199135177848,
+    "volume_zscore_20": 1.6057930839841814,
+    "intraday_ret": 0.00037198330132892643,
+    "overnight_gap": 0.00047753682202356096,
+    "close_position": 0.509036828468879
+  },
+  "effective_factor_probe": {
+    "mom_5": 0.879089138444653,
+    "mom_10": 1.361842758255893,
+    "mom_20": 0.7819866244897937,
+    "neg_vol_10": 1.2622773701450172,
+    "volume_zscore_20": 1.0,
+    "intraday_ret": -0.023103340679721564,
+    "overnight_gap": 1.0840367939506999,
+    "close_position": 0.033593565706971924
+  },
+  "label_probe": 0.00036096161275533944,
+  "group_metrics": {
+    "group_1_ann_excess_return": 2.3403753569936243,
+    "group_1_information_ratio": 187.37950900515398,
+    "top_bottom_ann_return": 4.6693049950587975,
+    "top_bottom_ir": 186.7878619711416,
+    "top_bottom_max_drawdown": 0.0,
+    "rank_ic_mean": 0.9990789078907889,
+    "rank_ic_ir": 52864.52439863413
+  },
+  "model_scores_shape": [280, 12],
+  "model_metric_rows": 9,
+  "model_split_counts": {
+    "test": 80,
+    "train": 120,
+    "valid": 80
+  },
+  "model_output_files": [
+    "model_prediction_metrics.csv",
+    "model_scores.parquet"
+  ],
+  "factor_output_files": [
+    "alignment_audit.csv",
+    "factor_definition.csv",
+    "factor_preprocess_stage_stats.csv",
+    "factor_preprocess_warnings.csv",
+    "factors_processed.parquet",
+    "factors_raw.parquet"
+  ],
+  "backtest_table_files": [
+    "synthetic_factor_group_returns.csv",
+    "synthetic_factor_metrics.csv",
+    "synthetic_factor_nav.csv"
+  ],
+  "backtest_figure_files": [
+    "synthetic_factor_group_nav.png",
+    "synthetic_factor_top_bottom_nav.png"
+  ]
+}

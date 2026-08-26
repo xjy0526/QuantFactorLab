@@ -1,0 +1,38 @@
+{
+  "model_name": "ridge",
+  "model_version": "1.0.0",
+  "run_id": "demo-showcase",
+  "features": [
+    "oriented_body_strength",
+    "oriented_mom_10",
+    "oriented_neg_atr_14",
+    "oriented_high_120_ratio",
+    "oriented_obv_slope_20",
+    "oriented_mom_5",
+    "oriented_volume_zscore_20",
+    "oriented_neg_ret_kurt_20",
+    "oriented_lower_shadow",
+    "oriented_vol_ratio_5_20",
+    "oriented_neg_maxret_20",
+    "oriented_neg_amihud_20",
+    "oriented_overnight_gap",
+    "oriented_mom_20",
+    "oriented_price_vol_corr_20"
+  ],
+  "params": {
+    "alpha": 0.1,
+    "random_state": 20260826
+  },
+  "fit_seconds": 0.14439745794516057,
+  "validation_metrics": {
+    "model": "linear",
+    "split": "valid",
+    "sample_count": 5256,
+    "IC_mean": 0.015187767778574295,
+    "RankIC_mean": 0.009496375635616144,
+    "IC_IR": 2.099431769912204,
+    "RankIC_IR": 1.3423386338737726,
+    "MSE": 0.0003083975008465841,
+    "MAE": 0.013445710824637698
+  }
+}

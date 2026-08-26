@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "generated_on": "2026-08-26",
+  "repository": "xjy0526/quantum",
+  "branch": "upgrade/quantfactorlab-v1",
+  "baseline_scope": "current_working_tree",
+  "git": {
+    "head_commit": "210aa5bfd2e329cb253057101eab630420e230b4",
+    "working_tree_clean": false,
+    "uncommitted_changes_present": true
+  },
+  "runtime": {
+    "python_version": "3.9.6",
+    "operating_system": "macOS"
+  },
+  "dependencies": {
+    "pandas": "2.3.3",
+    "numpy": "2.0.2",
+    "matplotlib": "3.9.4",
+    "scikit_learn": "1.6.1",
+    "pyarrow": "21.0.0",
+    "openpyxl": "3.1.5",
+    "optional": {
+      "tushare": "1.4.29",
+      "lightgbm": "4.6.0",
+      "python_docx": "1.2.0",
+      "streamlit": "1.50.0"
+    }
+  },
+  "default_config": {
+    "data_policy": "local_daily_first",
+    "research_start": "2010-01-01",
+    "research_end": "2018-12-31",
+    "train_start": "2010-01-01",
+    "train_end": "2015-12-31",
+    "valid_start": "2016-01-01",
+    "valid_end": "2016-12-31",
+    "test_start": "2017-01-01",
+    "test_end": "2018-12-31",
+    "include_intraday": false,
+    "preferred_data_subdir": null,
+    "auto_download_tushare": false,
+    "strict_data_range": false,
+    "group_count": 20,
+    "factor_lag_trading_days": 1,
+    "label_horizon_trading_days": 1,
+    "annualization_days": 252,
+    "minimum_factor_cross_section": 50,
+    "minimum_backtest_cross_section": 100,
+    "model_target": "excess_return",
+    "random_state": 42
+  },
+  "supported_input_extensions": [
+    ".csv",
+    ".xlsx",
+    ".xls",
+    ".parquet",
+    ".pkl",
+    ".pickle",
+    ".feather"
+  ],
+  "canonical_input_fields": [
+    "date",
+    "time",
+    "code",
+    "open",
+    "high",
+    "low",
+    "close",
+    "pre_close",
+    "volume",
+    "amount",
+    "turnover",
+    "vwap",
+    "adj_factor",
+    "market_cap",
+    "industry",
+    "is_st",
+    "is_suspended",
+    "list_date",
+    "limit_up",
+    "limit_down"
+  ],
+  "required_main_market_fields": [
+    "date",
+    "code",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "file_roles": [
+    "market_daily",
+    "market_intraday",
+    "market_cap",
+    "industry",
+    "stock_info",
+    "unknown"
+  ],
+  "factor_registry": {
+    "registered_factor_count": 36,
+    "latest_complete_artifact_factor_count": 32,
+    "category_counts": {
+      "momentum_and_reversal": 8,
+      "volatility_and_risk": 9,
+      "volume_and_liquidity": 7,
+      "price_volume_relation": 6,
+      "intraday_structure": 6
+    }
+  },
+  "models": [
+    "best_oriented_single_factor",
+    "equal_weight_oriented_factors",
+    "ridge",
+    "lightgbm_or_hist_gradient_boosting_fallback"
+  ],
+  "expected_output_files": [
+    "output/tables/discovered_files.csv",
+    "output/tables/data_dictionary.csv",
+    "output/tables/actual_data_range.csv",
+    "output/tables/field_mapping.csv",
+    "output/tables/supplemental_merge_audit.csv",
+    "output/tables/preprocessed_sample.parquet",
+    "output/tables/factor_definition.csv",
+    "output/tables/factors_raw.parquet",
+    "output/tables/factors_processed.parquet",
+    "output/tables/factor_preprocess_warnings.csv",
+    "output/tables/single_factor_summary.csv",
+    "output/tables/factor_corr.csv",
+    "output/tables/selected_factors.csv",
+    "output/tables/factor_direction.csv",
+    "output/tables/model_scores.parquet",
+    "output/tables/model_prediction_metrics.csv",
+    "output/tables/model_backtest_comparison.csv",
+    "output/tables/model_backtest_comparison_robust.csv",
+    "output/report_material.md",
+    "output/report.docx",
+    "output/report.pdf",
+    "output/final_submission_checklist.txt"
+  ],
+  "data_state": {
+    "real_data_detected_locally": true,
+    "real_data_tracked_by_git": false,
+    "complete_run_artifacts_detected": true,
+    "complete_run_executed_during_audit": false,
+    "synthetic_smoke_test_scope": "data_loading_through_factor_preprocessing"
+  },
+  "checks": {
+    "cli_help": "passed",
+    "base_dependency_dry_run": "passed",
+    "dependency_consistency": "passed",
+    "ruff": {
+      "status": "passed_with_system_executable",
+      "installed_in_project_virtualenv": false
+    },
+    "unit_tests": {
+      "status": "passed",
+      "passed": 5,
+      "failed": 0
+    },
+    "synthetic_smoke_test": "passed_partial_pipeline",
+    "twenty_group_backtest_on_synthetic_sample": "not_run_insufficient_cross_section"
+  },
+  "privacy": {
+    "raw_data_included": false,
+    "credentials_included": false,
+    "absolute_local_paths_included": false,
+    "personal_information_included": false
+  }
+}

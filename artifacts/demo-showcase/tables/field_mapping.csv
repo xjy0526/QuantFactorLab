@@ -1,0 +1,19 @@
+﻿standard_field,dtype,unit,required,nullable,description,source_column
+date,datetime64[ns],Asia/Shanghai trading date,True,False,Timezone-naive local trading date.,date
+code,string,security identifier,True,False,Trimmed uppercase code; purely numeric codes are left-padded to six digits.,code
+open,float64,CNY/share,True,False,"Raw, unadjusted opening price.",open
+high,float64,CNY/share,True,False,"Raw, unadjusted daily high.",high
+low,float64,CNY/share,True,False,"Raw, unadjusted daily low.",low
+close,float64,CNY/share,True,False,"Raw, unadjusted closing price.",close
+volume,float64,shares,True,False,Daily traded shares; zero is allowed for suspended observations.,volume
+amount,float64,CNY,True,False,Daily traded value in yuan; zero is allowed for suspended observations.,amount
+adj_factor,float64,dimensionless,False,True,Positive adjustment factor; adjusted price equals raw price times this factor.,adj_factor
+market_cap,float64,CNY,False,True,Point-in-time total or float market capitalization.,
+industry,string,classification,False,True,Point-in-time industry classification.,
+is_st,boolean,flag,False,True,ST status known on the trading date.,is_st
+is_suspended,boolean,flag,False,True,Suspension status on the trading date.,is_suspended
+list_date,datetime64[ns],Asia/Shanghai date,False,True,Public listing date known at the observation date.,list_date
+limit_up,float64,CNY/share,False,True,Daily upper price limit.,limit_up
+limit_down,float64,CNY/share,False,True,Daily lower price limit.,limit_down
+announcement_date,datetime64[ns],Asia/Shanghai date,False,True,Date on which supplemental information became public.,
+effective_date,datetime64[ns],Asia/Shanghai date,False,True,Date on which a classification became effective.,

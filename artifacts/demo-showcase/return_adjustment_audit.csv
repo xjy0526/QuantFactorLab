@@ -1,0 +1,2 @@
+﻿status,reference_return_source,compared_daily_returns,compared_forward_labels,current_return_abs_gt_20pct,reference_return_abs_gt_20pct,current_return_max_abs,reference_return_max_abs,daily_return_mae,forward_label_reference_corr,forward_label_mae,forward_label_diff_gt_5pct_count,forward_label_diff_gt_5pct_ratio,reason
+pass,close_over_pre_close_minus_one,28283,28283,0,0,0.10000000000000009,0.10000000000000009,0.0,1.0,0.0,0,0.0,no material label/reference mismatch detected

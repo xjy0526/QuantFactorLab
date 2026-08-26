@@ -1,0 +1,26 @@
+{
+  "model_name": "equal_weight",
+  "model_version": "1.0.0",
+  "run_id": "demo-showcase",
+  "features": [
+    "oriented_body_strength",
+    "oriented_mom_10",
+    "oriented_neg_atr_14",
+    "oriented_high_120_ratio",
+    "oriented_obv_slope_20",
+    "oriented_mom_5",
+    "oriented_volume_zscore_20",
+    "oriented_neg_ret_kurt_20",
+    "oriented_lower_shadow",
+    "oriented_vol_ratio_5_20",
+    "oriented_neg_maxret_20",
+    "oriented_neg_amihud_20",
+    "oriented_overnight_gap",
+    "oriented_mom_20",
+    "oriented_price_vol_corr_20"
+  ],
+  "params": {
+    "feature_count": 15,
+    "aggregation": "row_mean"
+  }
+}

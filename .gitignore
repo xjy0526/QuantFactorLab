@@ -1,12 +1,35 @@
 .DS_Store
 __pycache__/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
 *.py[cod]
 *.pyo
 
 # Local raw data and generated artifacts
-data/
-量化课程数据/
-output/
+/data/*
+!/data/demo/
+!/data/demo/**
+/量化课程数据/
+/output/
+/cache/
+/.cache/
+*.log
+
+# Serialized models and large experiment artifacts
+*.joblib
+*.model
+*.ckpt
+*.onnx
+*.h5
+/artifacts/*
+!/artifacts/baseline_manifest.json
+!/artifacts/demo-showcase/
+!/artifacts/demo-showcase/**
 
 # Local secrets
 .env

@@ -1,0 +1,81 @@
+{
+  "paths": {
+    "data_dir": "./量化课程数据/data",
+    "output_dir": "./output"
+  },
+  "periods": {
+    "research": {"start": "2010-01-01", "end": "2018-12-31"},
+    "train": {"start": "2010-01-01", "end": "2015-12-31"},
+    "valid": {"start": "2016-01-01", "end": "2016-12-31"},
+    "test": {"start": "2017-01-01", "end": "2018-12-31"}
+  },
+  "data": {
+    "input_frequency": "auto",
+    "include_intraday": false,
+    "preferred_data_subdir": null,
+    "exclude_dir_keywords": ["bar1m", "1m", "minute", "分钟"],
+    "column_overrides": {"market_cap": "freefloatA"},
+    "strict_data_range": false,
+    "min_listing_days": 60
+  },
+  "factor_preprocessing": {
+    "lag_trading_days": 1,
+    "winsor_lower": 0.01,
+    "winsor_upper": 0.99,
+    "min_cross_section_count": 50,
+    "neutralize_industry_market_cap": true,
+    "enable_lag": true,
+    "enable_mad": true,
+    "enable_impute": true,
+    "enable_zscore": true,
+    "neutralize_industry": true,
+    "neutralize_market_cap": true,
+    "enable_extreme_check": true,
+    "extreme_abs_threshold": 1000000000000.0
+  },
+  "label": {
+    "type": "excess_return",
+    "horizon_trading_days": 1
+  },
+  "backtest": {
+    "mode": "legacy",
+    "group_count": 20,
+    "annualization_days": 252,
+    "min_cross_section_count": 100,
+    "transaction_cost_bps": [5.0, 10.0, 20.0],
+    "market_cap_filter_quantile": 0.3,
+    "commission_bps": 0.0,
+    "slippage_bps": 0.0,
+    "stamp_duty_bps": 0.0,
+    "rebalance_frequency": "daily",
+    "max_position_weight": 1.0,
+    "min_trade_amount": 0.0,
+    "portfolio_notional": 10000000.0,
+    "limit_move_policy": "carry",
+    "suspended_policy": "carry"
+  },
+  "models": {
+    "split_mode": "fixed",
+    "walk_forward": {"train_years": 6, "valid_years": 1, "test_years": 1, "step_years": 1},
+    "min_feature_non_null_ratio": 0.8,
+    "ridge": {"alpha_grid": [0.01, 0.1, 1.0, 10.0, 100.0]},
+    "nonlinear": {
+      "max_iter": [200],
+      "learning_rate": [0.03, 0.05],
+      "max_leaf_nodes": [31, 63]
+    }
+  },
+  "runtime": {
+    "run_id": null,
+    "random_state": 42,
+    "n_jobs": -1
+  },
+  "downloads": {
+    "auto_download_tushare": false,
+    "sleep_seconds": 0.25,
+    "retry_count": 3
+  },
+  "diagnostics": {
+    "run_example_backtest": false
+  }
+}

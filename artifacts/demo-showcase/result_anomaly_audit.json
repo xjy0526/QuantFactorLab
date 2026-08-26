@@ -1,0 +1,110 @@
+[
+  {
+    "check": "real_vs_demo_isolation",
+    "status": "warning",
+    "evidence": "demo_only=True",
+    "required_action": "Never use Demo performance externally."
+  },
+  {
+    "check": "git_reproducibility",
+    "status": "warning",
+    "evidence": "commit=210aa5bfd2e329cb253057101eab630420e230b4; dirty=True",
+    "required_action": "Commit the implementation and rerun before treating metrics as a frozen public result."
+  },
+  {
+    "check": "duplicate_daily_keys",
+    "status": "pass",
+    "evidence": "duplicate_date_code=0",
+    "required_action": "None."
+  },
+  {
+    "check": "adjustment_source",
+    "status": "pass",
+    "evidence": "adj_factor_mapped=True",
+    "required_action": "None."
+  },
+  {
+    "check": "return_label_adjustment_consistency",
+    "status": "pass",
+    "evidence": "reference=close_over_pre_close_minus_one; forward_label_diff_gt_5pct_count=0; ratio=0.0",
+    "required_action": "None."
+  },
+  {
+    "check": "tradability_field_coverage",
+    "status": "pass",
+    "evidence": "missing=[]",
+    "required_action": "None."
+  },
+  {
+    "check": "point_in_time_supplemental_merge",
+    "status": "warning",
+    "evidence": "found_rows=3; all_time_aligned=False",
+    "required_action": "Review industry and market-cap availability dates."
+  },
+  {
+    "check": "signal_label_alignment",
+    "status": "pass",
+    "evidence": "audit_rows=15; lag=1; horizon=1",
+    "required_action": "None."
+  },
+  {
+    "check": "model_test_leakage",
+    "status": "pass",
+    "evidence": "model_audit_rows=10",
+    "required_action": "None."
+  },
+  {
+    "check": "legacy_realistic_direction_consistency",
+    "status": "pass",
+    "evidence": "material_sign_reversals=[]",
+    "required_action": "None."
+  },
+  {
+    "check": "rank_ic_magnitude",
+    "status": "pass",
+    "evidence": "max_abs_test_rank_ic=0.02709599216",
+    "required_action": "None."
+  },
+  {
+    "check": "annualized_return_magnitude",
+    "status": "warning",
+    "evidence": "max_abs_annualized_return=1.678622792",
+    "required_action": "Audit adjustment, weights, label dates and compounding before interpretation."
+  },
+  {
+    "check": "drawdown_plausibility",
+    "status": "pass",
+    "evidence": "max_abs_ann_return=1.678622792; min_abs_max_drawdown=0.1386431849",
+    "required_action": "None."
+  },
+  {
+    "check": "turnover_plausibility",
+    "status": "pass",
+    "evidence": "min_average_two_way_turnover=1.716043486",
+    "required_action": "None."
+  },
+  {
+    "check": "yearly_uniformity",
+    "status": "pass",
+    "evidence": "all_models_positive_each_observed_year=False",
+    "required_action": "None."
+  },
+  {
+    "check": "nonlinear_model_dominance",
+    "status": "pass",
+    "evidence": "nonlinear_more_than_2x_best_baseline_ir=False",
+    "required_action": "None."
+  },
+  {
+    "check": "group_monotonicity_plausibility",
+    "status": "pass",
+    "evidence": "max_abs_group_monotonicity=0.3548872180451127",
+    "required_action": "None."
+  },
+  {
+    "check": "high_cost_sensitivity",
+    "status": "pass",
+    "evidence": "all_0_to_20bps_ann_return_changes_below_5pct=False",
+    "required_action": "None."
+  }
+]

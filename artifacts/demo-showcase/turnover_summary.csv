@@ -1,0 +1,5 @@
+﻿model_name,score_column,average_two_way_turnover,cost_erosion_ratio,prediction_coverage,common_universe_samples
+equal_weight,equal_weight_score,2.480952229,1.615408776,0.9996669442,6003
+ridge,linear_score,1.716043486,2.52880791,0.9996669442,6003
+nonlinear,nonlinear_score,2.486566217,2.021126685,0.9996669442,6003
+best_single_factor,oriented_body_strength,3.677881896,4.820373439,1.0,6003

@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0",
+  "run_id": "demo-showcase",
+  "status": "completed",
+  "completed_at": "2026-08-26T08:28:28.624023",
+  "git": {
+    "commit": "210aa5bfd2e329cb253057101eab630420e230b4",
+    "branch": "upgrade/quantfactorlab-v1",
+    "dirty": true
+  },
+  "python_version": "3.11.15",
+  "dependency_versions": {
+    "pandas": "2.2.2",
+    "numpy": "1.26.4",
+    "matplotlib": "3.10.9",
+    "scikit-learn": "1.8.0",
+    "pyarrow": "23.0.1",
+    "openpyxl": "3.1.5",
+    "lightgbm": "4.6.0"
+  },
+  "parameters": {
+    "project_root": "<PROJECT_ROOT>",
+    "config_path": "demo.yaml",
+    "data_root": "data/demo",
+    "output_dir": "<OUTPUT_DIR>",
+    "cache_dir": "<OUTPUT_DIR>/cache",
+    "figure_dir": "<OUTPUT_DIR>/figures",
+    "tables_dir": "<OUTPUT_DIR>/tables",
+    "csv_dir": "<OUTPUT_DIR>/tables",
+    "log_dir": "<OUTPUT_DIR>/logs",
+    "start_date": "2017-01-02",
+    "end_date": "2018-05-18",
+    "train_start": "2017-01-02",
+    "train_end": "2017-10-31",
+    "valid_start": "2017-11-01",
+    "valid_end": "2018-01-31",
+    "test_start": "2018-02-01",
+    "test_end": "2018-05-18",
+    "input_frequency": "daily",
+    "include_intraday": false,
+    "preferred_data_subdir": null,
+    "exclude_dir_keywords": [
+      "bar1m",
+      "1m",
+      "minute",
+      "分钟"
+    ],
+    "column_overrides": {},
+    "file_globs": [
+      "**/*.csv",
+      "**/*.xlsx",
+      "**/*.xls",
+      "**/*.parquet",
+      "**/*.pkl",
+      "**/*.pickle",
+      "**/*.feather"
+    ],
+    "file_date_format": "%Y-%m-%d",
+    "n_groups": 20,
+    "factor_lag_days": 1,
+    "label_horizon_days": 1,
+    "min_listing_days": 60,
+    "annualization_days": 252,
+    "winsor_lower": 0.01,
+    "winsor_upper": 0.99,
+    "min_cross_section_count": 50,
+    "min_factor_cross_section_count": 50,
+    "neutralize_industry_market_cap": true,
+    "factor_enable_lag": true,
+    "factor_enable_mad": true,
+    "factor_enable_impute": true,
+    "factor_enable_zscore": true,
+    "factor_neutralize_industry": true,
+    "factor_neutralize_market_cap": true,
+    "factor_enable_extreme_check": true,
+    "factor_extreme_abs_threshold": 1000000000000.0,
+    "random_state": 20260826,
+    "n_jobs": 1,
+    "model_target_mode": "excess_return",
+    "min_model_feature_non_null_ratio": 0.8,
+    "model_split_mode": "fixed",
+    "walk_forward_train_years": 1,
+    "walk_forward_valid_years": 1,
+    "walk_forward_test_years": 1,
+    "walk_forward_step_years": 1,
+    "ridge_alpha_grid": [
+      0.1,
+      1.0
+    ],
+    "nonlinear_param_grid": {
+      "max_iter": [
+        20
+      ],
+      "learning_rate": [
+        0.05
+      ],
+      "max_leaf_nodes": [
+        15
+      ]
+    },
+    "transaction_cost_bps": [
+      5.0,
+      10.0,
+      20.0
+    ],
+    "market_cap_filter_quantile": 0.3,
+    "backtest_mode": "realistic",
+    "commission_bps": 5.0,
+    "slippage_bps": 5.0,
+    "stamp_duty_bps": 10.0,
+    "rebalance_frequency": "daily",
+    "max_position_weight": 1.0,
+    "min_trade_amount": 0.0,
+    "portfolio_notional": 10000000.0,
+    "limit_move_policy": "carry",
+    "suspended_policy": "carry",
+    "auto_download_tushare": false,
+    "strict_data_range": true,
+    "tushare_token": null,
+    "tushare_sleep_seconds": 0.25,
+    "tushare_retry_count": 1,
+    "run_example_backtest": false,
+    "run_id": "demo-showcase"
+  },
+  "data_source_description": "Fully synthetic Demo data for engineering validation only.",
+  "data_fingerprint": {
+    "aggregate_sha256": "ec278fa7129cac1a3f497aec374cdbfb7fc77462da474c8294340bd037ec6eac",
+    "record_count": 28363,
+    "stock_count": 80,
+    "trading_day_count": 360,
+    "date_min": "2017-01-02",
+    "date_max": "2018-05-18"
+  },
+  "random_seed": 20260826,
+  "models": [
+    "equal_weight",
+    "ridge",
+    "nonlinear"
+  ],
+  "nonlinear_fallback": "HistGradientBoostingRegressor when LightGBM is unavailable",
+  "is_real_data": false,
+  "demo_only": true,
+  "completed_full_run": true,
+  "all_audit_checks_passed": false,
+  "audit_status_counts": {
+    "pass": 60,
+    "warning": 16
+  },
+  "result_anomaly_checks": [
+    {
+      "check": "real_vs_demo_isolation",
+      "status": "warning",
+      "evidence": "demo_only=True",
+      "required_action": "Never use Demo performance externally."
+    },
+    {
+      "check": "git_reproducibility",
+      "status": "warning",
+      "evidence": "commit=210aa5bfd2e329cb253057101eab630420e230b4; dirty=True",
+      "required_action": "Commit the implementation and rerun before treating metrics as a frozen public result."
+    },
+    {
+      "check": "duplicate_daily_keys",
+      "status": "pass",
+      "evidence": "duplicate_date_code=0",
+      "required_action": "None."
+    },
+    {
+      "check": "adjustment_source",
+      "status": "pass",
+      "evidence": "adj_factor_mapped=True",
+      "required_action": "None."
+    },
+    {
+      "check": "return_label_adjustment_consistency",
+      "status": "pass",
+      "evidence": "reference=close_over_pre_close_minus_one; forward_label_diff_gt_5pct_count=0; ratio=0.0",
+      "required_action": "None."
+    },
+    {
+      "check": "tradability_field_coverage",
+      "status": "pass",
+      "evidence": "missing=[]",
+      "required_action": "None."
+    },
+    {
+      "check": "point_in_time_supplemental_merge",
+      "status": "warning",
+      "evidence": "found_rows=3; all_time_aligned=False",
+      "required_action": "Review industry and market-cap availability dates."
+    },
+    {
+      "check": "signal_label_alignment",
+      "status": "pass",
+      "evidence": "audit_rows=15; lag=1; horizon=1",
+      "required_action": "None."
+    },
+    {
+      "check": "model_test_leakage",
+      "status": "pass",
+      "evidence": "model_audit_rows=10",
+      "required_action": "None."
+    },
+    {
+      "check": "legacy_realistic_direction_consistency",
+      "status": "pass",
+      "evidence": "material_sign_reversals=[]",
+      "required_action": "None."
+    },
+    {
+      "check": "rank_ic_magnitude",
+      "status": "pass",
+      "evidence": "max_abs_test_rank_ic=0.02709599216",
+      "required_action": "None."
+    },
+    {
+      "check": "annualized_return_magnitude",
+      "status": "warning",
+      "evidence": "max_abs_annualized_return=1.678622792",
+      "required_action": "Audit adjustment, weights, label dates and compounding before interpretation."
+    },
+    {
+      "check": "drawdown_plausibility",
+      "status": "pass",
+      "evidence": "max_abs_ann_return=1.678622792; min_abs_max_drawdown=0.1386431849",
+      "required_action": "None."
+    },
+    {
+      "check": "turnover_plausibility",
+      "status": "pass",
+      "evidence": "min_average_two_way_turnover=1.716043486",
+      "required_action": "None."
+    },
+    {
+      "check": "yearly_uniformity",
+      "status": "pass",
+      "evidence": "all_models_positive_each_observed_year=False",
+      "required_action": "None."
+    },
+    {
+      "check": "nonlinear_model_dominance",
+      "status": "pass",
+      "evidence": "nonlinear_more_than_2x_best_baseline_ir=False",
+      "required_action": "None."
+    },
+    {
+      "check": "group_monotonicity_plausibility",
+      "status": "pass",
+      "evidence": "max_abs_group_monotonicity=0.3548872180451127",
+      "required_action": "None."
+    },
+    {
+      "check": "high_cost_sensitivity",
+      "status": "pass",
+      "evidence": "all_0_to_20bps_ann_return_changes_below_5pct=False",
+      "required_action": "None."
+    }
+  ],
+  "reproduction_command": "python code.py --data-dir \"<LOCAL_DATA_ROOT>\" --strict-data-range --backtest-mode realistic --commission-bps 5 --slippage-bps 5 --stamp-duty-bps 10 --rebalance-frequency daily --run-id demo-showcase",
+  "outputs": [
+    "config_resolved.yaml",
+    "manifest.json",
+    "data_quality.json",
+    "data_fingerprint.json",
+    "factor_definition.csv",
+    "single_factor_summary.csv",
+    "selected_factors.csv",
+    "model_backtest_comparison.csv",
+    "annual_stability.csv",
+    "cost_sensitivity.csv",
+    "turnover_summary.csv",
+    "return_adjustment_audit.csv",
+    "figures",
+    "logs",
+    "report.md"
+  ],
+  "workbench_tables": [
+    "tables/actual_data_range.csv",
+    "tables/best_single_oriented_body_strength_daily_statistics.csv",
+    "tables/best_single_oriented_body_strength_group_returns.csv",
+    "tables/equal_weight_feature_importance.csv",
+    "tables/equal_weight_model_daily_statistics.csv",
+    "tables/equal_weight_model_group_returns.csv",
+    "tables/factor_corr.csv",
+    "tables/factor_direction.csv",
+    "tables/factor_preprocess_stage_stats.csv",
+    "tables/factor_preprocess_warnings.csv",
+    "tables/field_mapping.csv",
+    "tables/high_correlation_factor_groups.csv",
+    "tables/linear_model_daily_statistics.csv",
+    "tables/linear_model_group_returns.csv",
+    "tables/market_regime_stability.csv",
+    "tables/model_leakage_audit.csv",
+    "tables/model_prediction_metrics.csv",
+    "tables/nonlinear_feature_importance.csv",
+    "tables/nonlinear_model_daily_statistics.csv",
+    "tables/nonlinear_model_group_returns.csv",
+    "tables/rank_ic_series.csv",
+    "tables/realistic_group_cumulative_excess.csv",
+    "tables/realistic_group_returns.csv",
+    "tables/realistic_summary_metrics.csv",
+    "tables/realistic_top_bottom_returns.csv",
+    "tables/ridge_standardized_coefficients.csv",
+    "tables/selected_factor_train_corr.csv",
+    "tables/supplemental_merge_audit.csv",
+    "tables/turnover_series.csv",
+    "tables/yearly_feature_importance.csv"
+  ],
+  "privacy": "No raw observations, private source path, or token are stored in this run directory."
+}
