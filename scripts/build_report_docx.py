@@ -32,9 +32,7 @@ try:
     from docx.oxml.ns import qn
     from docx.shared import Cm, Pt, RGBColor
 except ImportError as exc:  # pragma: no cover
-    raise SystemExit(
-        "缺少依赖 python-docx。请先运行: python -m pip install -r requirements-optional.txt"
-    ) from exc
+    raise SystemExit("缺少依赖 python-docx。请先运行: python -m pip install -r requirements-optional.txt") from exc
 
 
 MISSING_RESULT_TEXT = "该部分结果尚未生成"
@@ -475,7 +473,14 @@ def add_figure(document: Document, figures_dir: Path, file_name: str, caption: s
 def setup_matplotlib() -> None:
     plt.rcParams.update(
         {
-            "font.sans-serif": ["Arial Unicode MS", "STHeiti", "SimHei", "Songti SC", "DejaVu Sans"],
+            "font.sans-serif": [
+                "Noto Sans CJK SC",
+                "Arial Unicode MS",
+                "STHeiti",
+                "SimHei",
+                "Songti SC",
+                "DejaVu Sans",
+            ],
             "axes.unicode_minus": False,
             "figure.dpi": 300,
             "savefig.dpi": 300,
@@ -553,7 +558,11 @@ def regenerate_report_figures(tables_dir: Path, figures_dir: Path) -> None:
         corr = corr.apply(pd.to_numeric, errors="coerce")
         full = corr.copy()
         if not selected.empty and "original_factor_name" in selected.columns:
-            factors = [f for f in selected["original_factor_name"].dropna().astype(str).tolist() if f in corr.index and f in corr.columns]
+            factors = [
+                f
+                for f in selected["original_factor_name"].dropna().astype(str).tolist()
+                if f in corr.index and f in corr.columns
+            ]
             corr = corr.loc[factors, factors] if factors else corr
         fig, ax = plt.subplots(figsize=(12, 10))
         im = ax.imshow(corr.values, vmin=-1, vmax=1, cmap="coolwarm")
@@ -659,7 +668,9 @@ def regenerate_report_figures(tables_dir: Path, figures_dir: Path) -> None:
         plt.close(fig)
 
 
-def add_title_page(document: Document, author_name: str = DEFAULT_AUTHOR_NAME, student_id: str = DEFAULT_STUDENT_ID) -> None:
+def add_title_page(
+    document: Document, author_name: str = DEFAULT_AUTHOR_NAME, student_id: str = DEFAULT_STUDENT_ID
+) -> None:
     table = document.add_table(rows=9, cols=1)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.autofit = False
@@ -689,7 +700,9 @@ def add_title_page(document: Document, author_name: str = DEFAULT_AUTHOR_NAME, s
         set_run_font(run, east_asia=east_asia, size_pt=size, bold=bold)
 
 
-def prepare_model_tables(model_comparison: pd.DataFrame, robust_comparison: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+def prepare_model_tables(
+    model_comparison: pd.DataFrame, robust_comparison: pd.DataFrame
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     if not model_comparison.empty and "model_name" in model_comparison.columns:
         model_comparison = model_comparison.copy()
         model_comparison["model_name"] = model_comparison["model_name"].map(model_display_name)
@@ -723,14 +736,24 @@ def build_report_docx(
     supplemental_audit = read_csv(tables_dir, "supplemental_merge_audit.csv")
     model_comparison, robust_comparison = prepare_model_tables(model_comparison, robust_comparison)
 
-    nonlinear_row = model_comparison.loc[model_comparison.get("model_name", pd.Series(dtype=str)).eq("非线性模型")].head(1)
-    best_row = model_comparison.loc[model_comparison.get("model_name", pd.Series(dtype=str)).astype(str).str.contains("overnight_gap", na=False)].head(1)
-    robust_nonlinear = robust_comparison.loc[robust_comparison.get("model_name", pd.Series(dtype=str)).eq("非线性模型")].head(1)
-    nonlinear_ann = format_percent(nonlinear_row["top_bottom_ann_return"].iloc[0]) if not nonlinear_row.empty else "130.91%"
-    nonlinear_ir = format_float(nonlinear_row["top_bottom_ir"].iloc[0], 2) if not nonlinear_row.empty else "10.09"
-    best_ir = format_float(best_row["top_bottom_ir"].iloc[0], 2) if not best_row.empty else "11.14"
+    nonlinear_row = model_comparison.loc[
+        model_comparison.get("model_name", pd.Series(dtype=str)).eq("非线性模型")
+    ].head(1)
+    best_row = model_comparison.loc[
+        model_comparison.get("model_name", pd.Series(dtype=str)).astype(str).str.contains("overnight_gap", na=False)
+    ].head(1)
+    robust_nonlinear = robust_comparison.loc[
+        robust_comparison.get("model_name", pd.Series(dtype=str)).eq("非线性模型")
+    ].head(1)
+    nonlinear_ann = (
+        format_percent(nonlinear_row["top_bottom_ann_return"].iloc[0]) if not nonlinear_row.empty else "未生成"
+    )
+    nonlinear_ir = format_float(nonlinear_row["top_bottom_ir"].iloc[0], 2) if not nonlinear_row.empty else "未生成"
+    best_ir = format_float(best_row["top_bottom_ir"].iloc[0], 2) if not best_row.empty else "未生成"
     nonlinear_cost_ann = (
-        format_percent(robust_nonlinear["top_bottom_ann_return_cost_10bps"].iloc[0]) if not robust_nonlinear.empty else "75.31%"
+        format_percent(robust_nonlinear["top_bottom_ann_return_cost_10bps"].iloc[0])
+        if not robust_nonlinear.empty
+        else "未生成"
     )
     nonlinear_cost_ir = (
         format_float(robust_nonlinear["top_bottom_ir_cost_10bps"].iloc[0], 2) if not robust_nonlinear.empty else "5.54"
@@ -767,7 +790,7 @@ def build_report_docx(
         "本文围绕A股本地日频价量数据构建股票多因子Alpha模型，研究区间为2010年至2018年。"
         "研究目标包括：首先浏览本地数据字典并自动识别字段；其次构造30个以上价量因子并进行20组分层回测；"
         "再次在训练集和验证集上完成因子筛选和方向统一；最后在2017年至2018年测试集上比较最佳单因子、"
-        "等权多因子、Ridge线性模型和非线性模型。"
+        "等权多因子、Ridge线性模型和非线性模型。",
     )
 
     add_heading(document, "二、数据说明与预处理", level=1)
@@ -775,24 +798,24 @@ def build_report_docx(
         document,
         "本文主研究使用本地日频行情数据；Tushare仅作为可选补数工具，默认未启用。本地目录可能同时包含日频、"
         "分钟、市值、行业和其他辅助数据。主研究区间为2010年至2018年，为保证样本期一致，主模型使用日频行情；"
-        "分钟级数据通常只覆盖2016年至2018年，因此仅作为未来拓展方向。"
+        "分钟级数据通常只覆盖2016年至2018年，因此仅作为未来拓展方向。",
     )
     add_body_paragraph(
         document,
         "当前主行情数据真实日期范围为2010-01-01至2018-12-31，覆盖研究区间。按交易日口径，实际交易样本从"
-        "2010-01-04至2018-12-28。数据字典阶段采用样本读取以提高效率，正式回测阶段读取完整主行情数据。"
+        "2010-01-04至2018-12-28。数据字典阶段采用样本读取以提高效率，正式回测阶段读取完整主行情数据。",
     )
     add_body_paragraph(
         document,
         "样本过滤时剔除价格无效、成交量无效、成交额为零、ST、停牌、上市未满60日以及涨跌停等不可交易样本。"
         "若本地数据缺少某些字段，代码会给出日志提示并采用保守降级处理。例如，缺少复权因子时使用原始价格，"
-        "缺少涨跌停价格时用日收益阈值近似识别涨跌停。"
+        "缺少涨跌停价格时用日收益阈值近似识别涨跌停。",
     )
     add_body_paragraph(
         document,
         "行业和市值数据作为辅助数据单独读取。市值表按date和code左连接至主行情表；行业表若存在公告日或生效日期，"
         "则按股票和日期做backward时点对齐，避免使用未来行业信息。若行业和市值字段可用，本文先对因子进行行业"
-        "市值中性化，再对残差做截面标准化，以避免残差尺度差异影响等权合成。"
+        "市值中性化，再对残差做截面标准化，以避免残差尺度差异影响等权合成。",
     )
     add_table_caption(document, "表 1：辅助数据合并审计")
     add_dataframe_table(
@@ -816,7 +839,7 @@ def build_report_docx(
         document,
         "所有价量因子均先在T日根据当日及历史行情计算为raw factor，再按股票分组滞后一日。"
         "在date=t的截面回测和模型训练中，使用的是t-1日已经可观测的因子值，预测标签为t日至t+1日收益，"
-        "从而降低未来信息风险。"
+        "从而降低未来信息风险。",
     )
 
     add_heading(document, "三、因子构造逻辑与公式", level=1)
@@ -843,18 +866,18 @@ def build_report_docx(
     add_body_paragraph(
         document,
         "短期反转因子的经济解释主要来自A股投资者结构、涨跌停制度和短线过度反应。价格短期快速上涨后可能出现"
-        "情绪回落，短期下跌后也可能出现流动性修复，因此反转类因子有可能捕捉短周期均值回复。"
+        "情绪回落，短期下跌后也可能出现流动性修复，因此反转类因子有可能捕捉短周期均值回复。",
     )
     add_body_paragraph(
         document,
         "成交量和换手率类因子反映流动性、交易拥挤和市场情绪。高IR并不必然意味着可交易，相关因子可能暴露于"
-        "微盘、流动性和情绪交易风险，需要结合最大回撤、交易成本和剔小盘稳健性共同解释。"
+        "微盘、流动性和情绪交易风险，需要结合最大回撤、交易成本和剔小盘稳健性共同解释。",
     )
     add_body_paragraph(
         document,
         "overnight_gap因子表现非常强，可能与隔夜信息释放、开盘集合竞价定价、涨跌停限制下的信息延迟反映，"
         "以及短线资金在开盘阶段的行为有关。但其可交易性受交易成本、开盘成交容量、冲击成本和涨跌停不可成交风险影响，"
-        "不能仅凭分层回测收益判断实盘可执行性。"
+        "不能仅凭分层回测收益判断实盘可执行性。",
     )
 
     add_heading(document, "四、单因子评价框架", level=1)
@@ -862,12 +885,12 @@ def build_report_docx(
         document,
         "单因子评价采用每日截面20组分层回测。每个交易日只使用可交易且因子值、标签均非缺失的股票；"
         "按因子值从高到低排序，第1组为因子值最高组，第20组为因子值最低组。每组收益为组内股票未来一日收益的等权平均，"
-        "基准为当日有效股票池的全市场等权收益。"
+        "基准为当日有效股票池的全市场等权收益。",
     )
     add_body_paragraph(
         document,
         "Top-Bottom组合表示做多第1组、做空第20组。由于A股个股做空受限，该指标主要用于评价因子排序能力和"
-        "多空价差信息含量，不应直接等同于可实现的实盘收益。"
+        "多空价差信息含量，不应直接等同于可实现的实盘收益。",
     )
 
     add_heading(document, "五、单因子有效性分析", level=1)
@@ -903,16 +926,32 @@ def build_report_docx(
         no_wrap_columns={"factor_name"},
     )
     figure_no = 1
-    figure_no = add_figure(document, figures_dir, "best_single_oriented_overnight_gap_group_nav.png", "最佳单因子overnight_gap在测试集上的20组累计超额收益", figure_no)
-    figure_no = add_figure(document, figures_dir, "best_single_oriented_overnight_gap_top_bottom_nav.png", "最佳单因子overnight_gap在测试集上的Top-Bottom累计收益", figure_no)
-    figure_no = add_figure(document, figures_dir, "single_factor_top_bottom_ir.png", "单因子Top-Bottom IR对比", figure_no)
-    figure_no = add_figure(document, figures_dir, "single_factor_top_bottom_ann_return.png", "单因子Top-Bottom年化收益对比", figure_no)
+    figure_no = add_figure(
+        document,
+        figures_dir,
+        "best_single_oriented_overnight_gap_group_nav.png",
+        "最佳单因子overnight_gap在测试集上的20组累计超额收益",
+        figure_no,
+    )
+    figure_no = add_figure(
+        document,
+        figures_dir,
+        "best_single_oriented_overnight_gap_top_bottom_nav.png",
+        "最佳单因子overnight_gap在测试集上的Top-Bottom累计收益",
+        figure_no,
+    )
+    figure_no = add_figure(
+        document, figures_dir, "single_factor_top_bottom_ir.png", "单因子Top-Bottom IR对比", figure_no
+    )
+    figure_no = add_figure(
+        document, figures_dir, "single_factor_top_bottom_ann_return.png", "单因子Top-Bottom年化收益对比", figure_no
+    )
 
     add_heading(document, "六、因子筛选与相关性分析", level=1)
     add_body_paragraph(
         document,
         "为保证因子值越大代表预期收益越高，本文在训练验证阶段根据单因子Top-Bottom表现确定因子方向，"
-        "并在测试集固定使用该方向。该步骤不使用测试集信息。"
+        "并在测试集固定使用该方向。该步骤不使用测试集信息。",
     )
     add_table_caption(document, "表 4：入选因子方向统一结果")
     add_dataframe_table(
@@ -936,19 +975,21 @@ def build_report_docx(
         document,
         "本文构建三个多因子得分：等权多因子分数、Ridge线性模型得分和非线性模型得分。Ridge用于刻画线性组合关系；"
         "非线性模型优先使用LightGBM，若环境不可用则自动降级为sklearn的HistGradientBoostingRegressor。"
-        "模型只使用训练集训练，可使用验证集进行参数选择，测试集不参与训练和调参。"
+        "模型只使用训练集训练，可使用验证集进行参数选择，测试集不参与训练和调参。",
     )
     add_body_paragraph(
         document,
         "GBDT/LightGBM可以捕捉因子交互和非线性关系。若非线性模型表现优于Ridge，只能说明在当前样本内和样本外"
-        "测试中捕捉到更多非线性信息，不能直接等同于实盘收益，因为容量、冲击成本和卖空约束并未完全纳入。"
+        "测试中捕捉到更多非线性信息，不能直接等同于实盘收益，因为容量、冲击成本和卖空约束并未完全纳入。",
     )
     add_body_paragraph(
         document,
         "MSE和MAE适用于回归模型预测误差评价，但等权多因子分数不是直接拟合收益的回归预测值，因此不能将等权分数的"
-        "MSE/MAE与Ridge或非线性回归模型直接比较。本文模型比较主要依据IC、RankIC、IC_IR、RankIC_IR以及测试集20组分层回测结果。"
+        "MSE/MAE与Ridge或非线性回归模型直接比较。本文模型比较主要依据IC、RankIC、IC_IR、RankIC_IR以及测试集20组分层回测结果。",
     )
-    prediction_display = model_prediction.drop(columns=[c for c in ("MSE", "MAE", "target_mode", "selected_factors") if c in model_prediction.columns])
+    prediction_display = model_prediction.drop(
+        columns=[c for c in ("MSE", "MAE", "target_mode", "selected_factors") if c in model_prediction.columns]
+    )
     add_table_caption(document, "表 5：模型预测指标")
     add_dataframe_table(
         document,
@@ -972,7 +1013,7 @@ def build_report_docx(
     add_body_paragraph(
         document,
         "测试集结果显示，非线性模型优于Ridge线性模型和等权多因子，说明LightGBM能够捕捉部分因子交互和非线性信息；"
-        "但非线性模型仍未超过最佳单因子overnight_gap，说明该单因子在当前样本外区间内具有非常强的排序能力。"
+        "但非线性模型仍未超过最佳单因子overnight_gap，说明该单因子在当前样本外区间内具有非常强的排序能力。",
     )
     add_table_caption(document, "表 6：测试集模型表现")
     add_dataframe_table(
@@ -1005,7 +1046,9 @@ def build_report_docx(
         font_size=8,
         no_wrap_columns={"model_name"},
     )
-    figure_no = add_figure(document, figures_dir, "model_top_bottom_comparison.png", "测试集模型Top-Bottom累计收益对比", figure_no)
+    figure_no = add_figure(
+        document, figures_dir, "model_top_bottom_comparison.png", "测试集模型Top-Bottom累计收益对比", figure_no
+    )
     figure_no = add_figure(document, figures_dir, "model_metric_comparison.png", "测试集模型关键指标对比", figure_no)
 
     add_heading(document, "九、稳健性检验", level=1)
@@ -1013,7 +1056,7 @@ def build_report_docx(
         document,
         "稳健性检验进一步剔除每日市值最小30%的股票，并对Top-Bottom组合按换手率扣除交易费用。"
         "结果显示，剔小盘和扣费后各模型收益和IR均有下降，说明原始收益中存在小市值暴露和高换手暴露；"
-        "不过非线性模型在10bps成本后仍保持较高IR，说明其排序信号具有一定稳健性。"
+        "不过非线性模型在10bps成本后仍保持较高IR，说明其排序信号具有一定稳健性。",
     )
     add_table_caption(document, "表 7A：理想回测与剔小盘结果")
     add_dataframe_table(
@@ -1083,13 +1126,15 @@ def build_report_docx(
         font_size=8,
         no_wrap_columns={"model_name"},
     )
-    figure_no = add_figure(document, figures_dir, "model_robustness_metric_comparison.png", "稳健性检验关键指标对比", figure_no)
+    figure_no = add_figure(
+        document, figures_dir, "model_robustness_metric_comparison.png", "稳健性检验关键指标对比", figure_no
+    )
 
     add_heading(document, "十、因子思考与改进方向", level=1)
     add_body_paragraph(
         document,
         "后续可从三方面改进：第一，补充更完整的上市日期、停牌、涨跌停和指数成分权重数据；第二，按年份、市值分组"
-        "和行业分组进一步检验因子稳定性；第三，加入容量、冲击成本、开盘成交约束和卖空约束，使研究更接近真实组合管理。"
+        "和行业分组进一步检验因子稳定性；第三，加入容量、冲击成本、开盘成交约束和卖空约束，使研究更接近真实组合管理。",
     )
 
     add_heading(document, "十一、AI辅助说明", level=1)
@@ -1099,8 +1144,8 @@ def build_report_docx(
     add_heading(document, "十二、源代码说明", level=1)
     add_body_paragraph(
         document,
-        "项目核心代码位于code.py，包含配置、日志、数据读取、字段识别、数据预处理、因子计算、因子方向处理、"
-        "单因子回测、多因子模型、稳健性检验、报告生成和最终检查等模块。"
+        "项目采用src目录下的模块化结构，分别实现配置、数据读取、字段识别、数据预处理、因子计算、"
+        "单因子回测、多因子模型、稳健性检验、报告生成和最终检查；code.py保留为兼容命令行入口。",
     )
 
     appendix_section = document.add_section(WD_SECTION.NEW_PAGE)
@@ -1162,7 +1207,7 @@ def docx_text(path: Path) -> str:
 
 def convert_docx_to_pdf(docx_path: Path, pdf_path: Path) -> bool:
     pdf_path.unlink(missing_ok=True)
-    word_script = f'''
+    word_script = """
 on run argv
     set inputPath to item 1 of argv
     set outputPath to item 2 of argv
@@ -1173,8 +1218,8 @@ on run argv
         close docRef saving no
     end tell
 end run
-'''
-    pages_script = f'''
+"""
+    pages_script = """
 on run argv
     set inputPath to item 1 of argv
     set outputPath to item 2 of argv
@@ -1184,7 +1229,7 @@ on run argv
         close docRef saving no
     end tell
 end run
-'''
+"""
     for script in (word_script, pages_script):
         try:
             subprocess.run(
@@ -1205,7 +1250,9 @@ def main() -> None:
     args = parse_args()
     project_root = args.project_root.resolve()
     output_dir = resolve_path(project_root, args.output_dir)
-    report_material = resolve_path(project_root, args.report_material) if args.report_material else output_dir / "report_material.md"
+    report_material = (
+        resolve_path(project_root, args.report_material) if args.report_material else output_dir / "report_material.md"
+    )
     tables_dir = resolve_path(project_root, args.tables_dir) if args.tables_dir else output_dir / "tables"
     figures_dir = resolve_path(project_root, args.figures_dir) if args.figures_dir else output_dir / "figures"
     output_docx = resolve_path(project_root, args.output_docx) if args.output_docx else output_dir / "report.docx"

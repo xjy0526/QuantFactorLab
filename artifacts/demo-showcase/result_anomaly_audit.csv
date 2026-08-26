@@ -1,0 +1,19 @@
+﻿check,status,evidence,required_action
+real_vs_demo_isolation,warning,demo_only=True,Never use Demo performance externally.
+git_reproducibility,warning,commit=210aa5bfd2e329cb253057101eab630420e230b4; dirty=True,Commit the implementation and rerun before treating metrics as a frozen public result.
+duplicate_daily_keys,pass,duplicate_date_code=0,None.
+adjustment_source,pass,adj_factor_mapped=True,None.
+return_label_adjustment_consistency,pass,reference=close_over_pre_close_minus_one; forward_label_diff_gt_5pct_count=0; ratio=0.0,None.
+tradability_field_coverage,pass,missing=[],None.
+point_in_time_supplemental_merge,warning,found_rows=3; all_time_aligned=False,Review industry and market-cap availability dates.
+signal_label_alignment,pass,audit_rows=15; lag=1; horizon=1,None.
+model_test_leakage,pass,model_audit_rows=10,None.
+legacy_realistic_direction_consistency,pass,material_sign_reversals=[],None.
+rank_ic_magnitude,pass,max_abs_test_rank_ic=0.02709599216,None.
+annualized_return_magnitude,warning,max_abs_annualized_return=1.678622792,"Audit adjustment, weights, label dates and compounding before interpretation."
+drawdown_plausibility,pass,max_abs_ann_return=1.678622792; min_abs_max_drawdown=0.1386431849,None.
+turnover_plausibility,pass,min_average_two_way_turnover=1.716043486,None.
+yearly_uniformity,pass,all_models_positive_each_observed_year=False,None.
+nonlinear_model_dominance,pass,nonlinear_more_than_2x_best_baseline_ir=False,None.
+group_monotonicity_plausibility,pass,max_abs_group_monotonicity=0.3548872180451127,None.
+high_cost_sensitivity,pass,all_0_to_20bps_ann_return_changes_below_5pct=False,None.

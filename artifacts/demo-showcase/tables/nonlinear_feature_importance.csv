@@ -1,0 +1,16 @@
+﻿feature,importance,absolute_importance,normalized_importance,importance_type,model_name,backend
+oriented_mom_20,35,35,0.125,split_importance,nonlinear,lightgbm
+oriented_neg_ret_kurt_20,31,31,0.1107142857,split_importance,nonlinear,lightgbm
+oriented_mom_5,27,27,0.09642857143,split_importance,nonlinear,lightgbm
+oriented_mom_10,24,24,0.08571428571,split_importance,nonlinear,lightgbm
+oriented_overnight_gap,22,22,0.07857142857,split_importance,nonlinear,lightgbm
+oriented_obv_slope_20,21,21,0.075,split_importance,nonlinear,lightgbm
+oriented_vol_ratio_5_20,17,17,0.06071428571,split_importance,nonlinear,lightgbm
+oriented_neg_atr_14,15,15,0.05357142857,split_importance,nonlinear,lightgbm
+oriented_lower_shadow,15,15,0.05357142857,split_importance,nonlinear,lightgbm
+oriented_volume_zscore_20,14,14,0.05,split_importance,nonlinear,lightgbm
+oriented_neg_maxret_20,14,14,0.05,split_importance,nonlinear,lightgbm
+oriented_body_strength,13,13,0.04642857143,split_importance,nonlinear,lightgbm
+oriented_neg_amihud_20,12,12,0.04285714286,split_importance,nonlinear,lightgbm
+oriented_price_vol_corr_20,11,11,0.03928571429,split_importance,nonlinear,lightgbm
+oriented_high_120_ratio,9,9,0.03214285714,split_importance,nonlinear,lightgbm

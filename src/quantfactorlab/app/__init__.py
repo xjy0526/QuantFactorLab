@@ -1,0 +1,1 @@
+"""Interactive result exploration application."""

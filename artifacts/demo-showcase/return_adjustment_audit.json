@@ -1,0 +1,18 @@
+[
+  {
+    "status": "pass",
+    "reference_return_source": "close_over_pre_close_minus_one",
+    "compared_daily_returns": 28283,
+    "compared_forward_labels": 28283,
+    "current_return_abs_gt_20pct": 0,
+    "reference_return_abs_gt_20pct": 0,
+    "current_return_max_abs": 0.10000000000000009,
+    "reference_return_max_abs": 0.10000000000000009,
+    "daily_return_mae": 0.0,
+    "forward_label_reference_corr": 1.0,
+    "forward_label_mae": 0.0,
+    "forward_label_diff_gt_5pct_count": 0,
+    "forward_label_diff_gt_5pct_ratio": 0.0,
+    "reason": "no material label/reference mismatch detected"
+  }
+]

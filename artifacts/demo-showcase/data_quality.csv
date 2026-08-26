@@ -1,0 +1,23 @@
+﻿metric,value
+run_id,demo-showcase
+source,synthetic_demo
+file_count,4
+record_count,28363
+stock_count,80
+actual_min_date,2017-01-02
+actual_max_date,2018-05-18
+duplicate_key_count,0
+missing_rate,"{""date"": 0.0, ""code"": 0.0, ""open"": 0.0, ""high"": 0.0, ""low"": 0.0, ""close"": 0.0, ""pre_close"": 0.0, ""volume"": 0.0, ""amount"": 0.0, ""adj_factor"": 0.0, ""is_st"": 0.0, ""is_suspended"": 0.0, ""list_date"": 0.0, ""limit_up"": 0.0, ""limit_down"": 0.0, ""_source_file"": 0.0, ""market_cap"": 0.00282058, ""industry"": 0.0, ""name"": 0.0, ""adj_close"": 0.0, ""adj_open"": 0.0, ""adj_high"": 0.0, ""adj_low"": 0.0, ""ret_1d"": 0.00282058, ""label_ret_fwd1"": 0.00282058, ""overnight_ret"": 0.0, ""intraday_ret"": 0.0, ""is_valid_price"": 0.0, ""is_valid_volume"": 0.0, ""is_valid_amount"": 0.0, ""is_new_stock"": 0.0, ""is_limit_up"": 0.0, ""is_limit_down"": 0.0, ""is_tradable"": 0.0}"
+invalid_price_count,0
+ohlc_logic_error_count,0
+invalid_volume_count,109
+invalid_amount_count,109
+invalid_adj_factor_count,0
+industry_coverage,1.0
+market_cap_coverage,0.997179423897331
+st_count,108
+suspended_count,109
+new_stock_count,345
+limit_up_count,5
+limit_down_count,3
+filter_steps,"[{""step"": ""valid_price"", ""before"": 28363, ""after"": 28363, ""removed"": 0}, {""step"": ""valid_volume"", ""before"": 28363, ""after"": 28254, ""removed"": 109}, {""step"": ""valid_amount"", ""before"": 28254, ""after"": 28254, ""removed"": 0}, {""step"": ""exclude_suspended"", ""before"": 28254, ""after"": 28254, ""removed"": 0}, {""step"": ""exclude_st"", ""before"": 28254, ""after"": 28146, ""removed"": 108}, {""step"": ""exclude_new_stock"", ""before"": 28146, ""after"": 27802, ""removed"": 344}]"

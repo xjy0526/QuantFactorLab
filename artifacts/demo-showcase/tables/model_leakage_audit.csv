@@ -1,0 +1,11 @@
+﻿check,status,evidence
+chronological_split,pass,"[{'split': 'train', 'start_date': Timestamp('2017-01-31 00:00:00'), 'end_date': Timestamp('2017-10-31 00:00:00'), 'sample_count': 14948, 'used_for_fit': True, 'used_for_hyperparameter_selection': False, 'used_for_final_evaluation_only': False}, {'split': 'valid', 'start_date': Timestamp('2017-11-01 00:00:00'), 'end_date': Timestamp('2018-01-31 00:00:00'), 'sample_count': 5256, 'used_for_fit': False, 'used_for_hyperparameter_selection': True, 'used_for_final_evaluation_only': False}, {'split': 'test', 'start_date': Timestamp('2018-02-01 00:00:00'), 'end_date': Timestamp('2018-05-17 00:00:00'), 'sample_count': 6003, 'used_for_fit': False, 'used_for_hyperparameter_selection': False, 'used_for_final_evaluation_only': True}]"
+random_shuffle,pass,All partitions are boolean date slices sorted by date/code; no random split API is used.
+factor_selection_scope,pass,Single-factor screening and direction are fixed using train/validation before model fit.
+hyperparameter_scope,pass,Candidates fit train only; _pick_best_model_candidate consumes validation metrics only.
+test_label_fit_access,pass,AlphaModel.fit receives only X_train/y_train and X_valid/y_valid; X_test is passed to predict only.
+missing_value_statistics,pass,Missing factors are filled with constant zero; no test-fitted imputer is used.
+cross_section_vs_global_scaling,pass,Factor z-score is same-date cross-sectional; global full-sample scaling is not used.
+signal_label_alignment,pass,factor_lag_days=1; label_horizon_days=1; return is T close to T+1 close.
+test_reverse_selection,pass,Test metrics are generated after selected factors and model parameters are frozen.
+random_seed,pass,random_state=20260826

@@ -1,0 +1,2 @@
+﻿actual_min_date,actual_max_date,configured_start_date,configured_end_date,required_start,required_end,required_source,coverage_passed,data_policy
+2017-01-02,2018-05-18,2017-01-02,2018-05-18,2017-01-02,2018-05-18,natural_date_range,True,本文主研究使用本地日频行情数据；Tushare 仅作为可选补数工具，默认未启用。

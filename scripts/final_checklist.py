@@ -78,7 +78,8 @@ def final_submission_checklist(project_root: Path, output_dir: Path) -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
 
     code_path = project_root / "code.py"
-    code_text = read_text(code_path)
+    source_paths = [code_path, *sorted((project_root / "src" / "quantfactorlab").rglob("*.py"))]
+    code_text = "\n".join(read_text(path) for path in source_paths)
     report_text = read_docx_text(report_docx)
     report_material_text = read_text(report_material)
     forbidden_hits = [token for token in REPORT_FORBIDDEN_TOKENS if token in report_text]
@@ -88,14 +89,34 @@ def final_submission_checklist(project_root: Path, output_dir: Path) -> Path:
         ("code.py 是否存在", code_path, code_path.exists()),
         ("report.docx 是否存在", report_docx, report_docx.exists()),
         ("report.pdf 是否存在", report_pdf, report_pdf.exists()),
-        ("data_dictionary.csv 是否存在", tables_dir / "data_dictionary.csv", (tables_dir / "data_dictionary.csv").exists()),
-        ("single_factor_summary.csv 是否存在", tables_dir / "single_factor_summary.csv", (tables_dir / "single_factor_summary.csv").exists()),
-        ("model_backtest_comparison.csv 是否存在", tables_dir / "model_backtest_comparison.csv", (tables_dir / "model_backtest_comparison.csv").exists()),
-        ("factor_direction.csv 是否存在", tables_dir / "factor_direction.csv", (tables_dir / "factor_direction.csv").exists()),
+        (
+            "data_dictionary.csv 是否存在",
+            tables_dir / "data_dictionary.csv",
+            (tables_dir / "data_dictionary.csv").exists(),
+        ),
+        (
+            "single_factor_summary.csv 是否存在",
+            tables_dir / "single_factor_summary.csv",
+            (tables_dir / "single_factor_summary.csv").exists(),
+        ),
+        (
+            "model_backtest_comparison.csv 是否存在",
+            tables_dir / "model_backtest_comparison.csv",
+            (tables_dir / "model_backtest_comparison.csv").exists(),
+        ),
+        (
+            "factor_direction.csv 是否存在",
+            tables_dir / "factor_direction.csv",
+            (tables_dir / "factor_direction.csv").exists(),
+        ),
         ("report.docx 是否含 AI 辅助说明", report_docx, contains_ai_assistance(report_text)),
         ("report_material.md 是否含 AI 辅助说明", report_material, contains_ai_assistance(report_material_text)),
         ("报告占位和草稿类字样检查", report_docx, len(forbidden_hits) == 0),
-        ("code.py 是否包含因子方向和稳健性等模块", code_path, len(missing_code_tokens) == 0),
+        (
+            "项目源码是否包含因子方向和稳健性等模块",
+            project_root / "src" / "quantfactorlab",
+            len(missing_code_tokens) == 0,
+        ),
     ]
 
     lines = [
@@ -123,7 +144,7 @@ def final_submission_checklist(project_root: Path, output_dir: Path) -> Path:
         lines.extend(f"- {token}" for token in forbidden_hits)
     if missing_code_tokens:
         lines.append("")
-        lines.append("code.py 缺少关键实现标识：")
+        lines.append("项目源码缺少关键实现标识：")
         lines.extend(f"- {token}" for token in missing_code_tokens)
 
     lines.extend(

@@ -1,0 +1,126 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantfactorlab"
+version = "1.0.0"
+description = "A-share multi-factor Alpha research and strategy evaluation platform"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+    "scikit-learn>=1.3",
+    "pyarrow>=12.0",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+research = ["tushare>=1.4", "lightgbm>=4.0"]
+report = ["python-docx>=1.1"]
+app = ["streamlit>=1.50"]
+service = ["fastapi>=0.110", "uvicorn>=0.29", "httpx>=0.27"]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+    "mypy>=1.8,<1.19",
+    "pandas-stubs>=2.0",
+]
+all = [
+    "tushare>=1.4",
+    "lightgbm>=4.0",
+    "python-docx>=1.1",
+    "streamlit>=1.50",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+quantfactorlab = "quantfactorlab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "7.4"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py39"
+line-length = 120
+extend-exclude = ["output", "量化课程数据"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.coverage.run]
+branch = true
+source = ["quantfactorlab"]
+
+[tool.coverage.report]
+fail_under = 55
+show_missing = true
+skip_covered = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+]
+
+[tool.mypy]
+python_version = "3.9"
+files = [
+    "src/quantfactorlab/config.py",
+    "src/quantfactorlab/__main__.py",
+    "src/quantfactorlab/exceptions.py",
+    "src/quantfactorlab/data/schema.py",
+    "src/quantfactorlab/data/mapping.py",
+    "src/quantfactorlab/data/providers.py",
+    "src/quantfactorlab/data/quality.py",
+    "src/quantfactorlab/data/filters.py",
+    "src/quantfactorlab/factors/base.py",
+    "src/quantfactorlab/factors/alignment.py",
+    "src/quantfactorlab/factors/preprocess.py",
+    "src/quantfactorlab/factors/registry.py",
+    "src/quantfactorlab/factors/price_volume.py",
+    "src/quantfactorlab/backtest/grouped.py",
+    "src/quantfactorlab/backtest/costs.py",
+    "src/quantfactorlab/backtest/result.py",
+    "src/quantfactorlab/backtest/audit.py",
+    "src/quantfactorlab/backtest/realistic.py",
+    "src/quantfactorlab/backtest/robustness.py",
+    "src/quantfactorlab/backtest/artifacts.py",
+    "src/quantfactorlab/backtest/professional_plots.py",
+    "src/quantfactorlab/models/baseline.py",
+    "src/quantfactorlab/models/protocol.py",
+    "src/quantfactorlab/models/linear.py",
+    "src/quantfactorlab/models/nonlinear.py",
+    "src/quantfactorlab/models/leakage.py",
+    "src/quantfactorlab/models/walk_forward.py",
+    "src/quantfactorlab/models/interpretability.py",
+    "src/quantfactorlab/models/model_card.py",
+    "src/quantfactorlab/models/evaluation.py",
+    "src/quantfactorlab/evaluation/reporting.py",
+    "src/quantfactorlab/evaluation/plots.py",
+    "src/quantfactorlab/app/artifacts.py",
+    "src/quantfactorlab/sdk",
+    "src/quantfactorlab/utils",
+    "service",
+]
+ignore_missing_imports = true
+follow_imports = "skip"
+warn_unused_ignores = true
+check_untyped_defs = true
+no_implicit_optional = true
+strict_optional = true

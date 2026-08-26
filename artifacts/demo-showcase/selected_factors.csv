@@ -1,0 +1,16 @@
+﻿factor_name,original_factor_name,oriented_factor_name,direction,direction_metric,direction_value
+oriented_body_strength,body_strength,oriented_body_strength,-1,top_bottom_ir,-5.323249991
+oriented_mom_10,mom_10,oriented_mom_10,-1,top_bottom_ir,-4.121039342
+oriented_neg_atr_14,neg_atr_14,oriented_neg_atr_14,-1,top_bottom_ir,-4.007779895
+oriented_high_120_ratio,high_120_ratio,oriented_high_120_ratio,-1,top_bottom_ir,-3.791413561
+oriented_obv_slope_20,obv_slope_20,oriented_obv_slope_20,1,top_bottom_ir,3.626737165
+oriented_mom_5,mom_5,oriented_mom_5,-1,top_bottom_ir,-3.04968185
+oriented_volume_zscore_20,volume_zscore_20,oriented_volume_zscore_20,1,top_bottom_ir,2.796103949
+oriented_neg_ret_kurt_20,neg_ret_kurt_20,oriented_neg_ret_kurt_20,1,top_bottom_ir,2.263271568
+oriented_lower_shadow,lower_shadow,oriented_lower_shadow,1,top_bottom_ir,2.190644084
+oriented_vol_ratio_5_20,vol_ratio_5_20,oriented_vol_ratio_5_20,1,top_bottom_ir,2.160279551
+oriented_neg_maxret_20,neg_maxret_20,oriented_neg_maxret_20,-1,top_bottom_ir,-1.263133363
+oriented_neg_amihud_20,neg_amihud_20,oriented_neg_amihud_20,1,top_bottom_ir,1.105224999
+oriented_overnight_gap,overnight_gap,oriented_overnight_gap,-1,top_bottom_ir,-0.8394077154
+oriented_mom_20,mom_20,oriented_mom_20,-1,top_bottom_ir,-0.708009232
+oriented_price_vol_corr_20,price_vol_corr_20,oriented_price_vol_corr_20,-1,top_bottom_ir,-0.4496666493

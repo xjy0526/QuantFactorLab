@@ -1,0 +1,16 @@
+﻿feature,importance,absolute_importance,importance_type,model_name
+oriented_mom_5,0.0005316061202,0.0005316061202,standardized_coefficient,ridge
+oriented_neg_maxret_20,-0.0003451807384,0.0003451807384,standardized_coefficient,ridge
+oriented_high_120_ratio,-0.0002486124445,0.0002486124445,standardized_coefficient,ridge
+oriented_neg_ret_kurt_20,0.0002439812943,0.0002439812943,standardized_coefficient,ridge
+oriented_obv_slope_20,-0.0001902274872,0.0001902274872,standardized_coefficient,ridge
+oriented_lower_shadow,-0.0001405236891,0.0001405236891,standardized_coefficient,ridge
+oriented_price_vol_corr_20,-0.0001393346482,0.0001393346482,standardized_coefficient,ridge
+oriented_vol_ratio_5_20,-0.0001156339034,0.0001156339034,standardized_coefficient,ridge
+oriented_body_strength,-0.0001119803694,0.0001119803694,standardized_coefficient,ridge
+oriented_neg_amihud_20,-9.425239012e-05,9.425239012e-05,standardized_coefficient,ridge
+oriented_overnight_gap,-9.351361701e-05,9.351361701e-05,standardized_coefficient,ridge
+oriented_mom_10,8.858847291e-05,8.858847291e-05,standardized_coefficient,ridge
+oriented_volume_zscore_20,-8.200311529e-05,8.200311529e-05,standardized_coefficient,ridge
+oriented_mom_20,-2.043623567e-05,2.043623567e-05,standardized_coefficient,ridge
+oriented_neg_atr_14,-5.018703069e-06,5.018703069e-06,standardized_coefficient,ridge

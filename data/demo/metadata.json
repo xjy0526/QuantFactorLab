@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "data_mode": "synthetic_demo",
+  "demo_only": true,
+  "disclaimer": "This dataset is fully synthetic and is provided only to demonstrate software behavior. It is not real A-share market data and must not be used to claim empirical investment performance.",
+  "seed": 20260826,
+  "stocks": 80,
+  "trading_days": 360,
+  "records": 28363,
+  "start_date": "2017-01-02",
+  "end_date": "2018-05-18",
+  "files": [
+    "market_daily.parquet",
+    "market_cap.parquet",
+    "industry.csv",
+    "stock_info.csv"
+  ],
+  "embedded_structures": [
+    "momentum",
+    "short_term_reversal",
+    "low_volatility",
+    "liquidity"
+  ]
+}
