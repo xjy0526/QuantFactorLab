@@ -33,4 +33,4 @@ python code.py --data-dir "<LOCAL_DATA_ROOT>" --strict-data-range \
 
 ## 结果边界
 
-每次运行写入 `artifacts/<run_id>/`。只有 `manifest.json` 中 `is_real_data=true`、`completed_full_run=true`，且结果审计没有未解释异常时，表现数字才可进入研究结论或简历。Demo 数据仅用于工程 smoke test。
+每次运行写入 `artifacts/<run_id>/`。只有 `manifest.json` 中 `is_real_data=true`、`completed_full_run=true`，且结果审计没有未解释异常时，表现数字才可进入公开研究结论。Demo 数据仅用于工程 smoke test。

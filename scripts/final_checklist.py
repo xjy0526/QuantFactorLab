@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the final submission checklist for the coursework project."""
+"""Generate the final research-output checklist."""
 
 from __future__ import annotations
 
@@ -10,7 +10,6 @@ import zipfile
 from pathlib import Path
 
 
-AI_KEYWORDS = ("AI辅助说明", "AI工具辅助生成")
 REPORT_FORBIDDEN_TOKENS = (
     "TO" + "DO",
     "待" + "补充",
@@ -65,13 +64,8 @@ def read_docx_text(path: Path) -> str:
     return html.unescape(text)
 
 
-def contains_ai_assistance(text: str) -> bool:
-    return all(keyword in text for keyword in AI_KEYWORDS)
-
-
 def final_submission_checklist(project_root: Path, output_dir: Path) -> Path:
     tables_dir = output_dir / "tables"
-    report_material = output_dir / "report_material.md"
     report_docx = output_dir / "report.docx"
     report_pdf = output_dir / "report.pdf"
     checklist_path = output_dir / "final_submission_checklist.txt"
@@ -81,7 +75,6 @@ def final_submission_checklist(project_root: Path, output_dir: Path) -> Path:
     source_paths = [code_path, *sorted((project_root / "src" / "quantfactorlab").rglob("*.py"))]
     code_text = "\n".join(read_text(path) for path in source_paths)
     report_text = read_docx_text(report_docx)
-    report_material_text = read_text(report_material)
     forbidden_hits = [token for token in REPORT_FORBIDDEN_TOKENS if token in report_text]
     missing_code_tokens = [token for token in CODE_REQUIRED_TOKENS if token not in code_text]
 
@@ -109,8 +102,6 @@ def final_submission_checklist(project_root: Path, output_dir: Path) -> Path:
             tables_dir / "factor_direction.csv",
             (tables_dir / "factor_direction.csv").exists(),
         ),
-        ("report.docx 是否含 AI 辅助说明", report_docx, contains_ai_assistance(report_text)),
-        ("report_material.md 是否含 AI 辅助说明", report_material, contains_ai_assistance(report_material_text)),
         ("报告占位和草稿类字样检查", report_docx, len(forbidden_hits) == 0),
         (
             "项目源码是否包含因子方向和稳健性等模块",
@@ -120,12 +111,7 @@ def final_submission_checklist(project_root: Path, output_dir: Path) -> Path:
     ]
 
     lines = [
-        "量化投资课程作业最终提交检查清单",
-        "",
-        "课程要求提交结构：",
-        "学号+姓名/",
-        "├── report.docx 或 report.pdf",
-        "└── code.py 或 code.ipynb",
+        "QuantFactorLab 研究输出检查清单",
         "",
         "本项目已生成的建议文件：",
         f"- Word报告：{report_docx}",
@@ -150,11 +136,9 @@ def final_submission_checklist(project_root: Path, output_dir: Path) -> Path:
     lines.extend(
         [
             "",
-            "提交建议：",
-            "- 最终提交文件夹命名为“学号+姓名”。",
-            "- 文件夹内只需放入 report.docx 或 report.pdf，以及 code.py 或 code.ipynb。",
-            "- 不要提交原始数据目录，也不要提交 output 全量中间结果。",
-            "- 提交前人工检查姓名、学号、页码、图片和表格排版。",
+            "发布建议：",
+            "- 不要发布原始数据目录，也不要发布 output 全量中间结果。",
+            "- 发布前人工检查页码、图片、表格和数据许可。",
         ]
     )
 
@@ -167,7 +151,7 @@ def main() -> None:
     project_root = args.project_root.resolve()
     output_dir = resolve_path(project_root, args.output_dir)
     path = final_submission_checklist(project_root=project_root, output_dir=output_dir)
-    print(f"最终提交检查清单已生成: {path}")
+    print(f"研究输出检查清单已生成: {path}")
 
 
 if __name__ == "__main__":

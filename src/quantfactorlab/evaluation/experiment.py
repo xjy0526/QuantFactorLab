@@ -17,8 +17,8 @@ import pandas as pd
 
 from quantfactorlab.config import Config
 from quantfactorlab.evaluation.research_reporting import (
+    generate_research_evidence,
     generate_research_report,
-    generate_resume_evidence,
 )
 
 
@@ -712,7 +712,7 @@ def finalize_experiment_artifacts(
 ) -> dict[str, Path]:
     """Curate one complete, traceable run without copying raw observations."""
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     run_dir = config.project_root / "artifacts" / str(config.run_id)
     run_dir.mkdir(parents=True, exist_ok=True)
     table_sources = {
@@ -791,7 +791,7 @@ def finalize_experiment_artifacts(
         source_description=source_description,
         reproduction_command=command,
     )
-    evidence_path = generate_resume_evidence(
+    evidence_path = generate_research_evidence(
         config,
         run_dir,
         demo_only=demo_only,
@@ -863,7 +863,7 @@ def finalize_experiment_artifacts(
         "manifest": manifest_path,
         "report": report_paths[0],
         "repository_report": report_paths[1],
-        "resume_evidence": evidence_path,
+        "research_evidence": evidence_path,
     }
 
 

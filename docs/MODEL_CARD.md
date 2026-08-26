@@ -37,7 +37,7 @@ Input factors are lagged once, winsorized and standardized independently within 
 - Train: 2017-01-02 to 2017-10-31.
 - Validation: 2017-11-01 to 2018-01-31.
 - Test: 2018-02-01 to 2018-05-18.
-- Optional walk-forward outputs are separate and never overwrite this fixed coursework split.
+- Optional walk-forward outputs are separate and never overwrite this fixed split.
 
 ## Parameters
 
@@ -66,7 +66,7 @@ Ridge coefficients and nonlinear feature importance describe predictive associat
 
 ## Limitations and use
 
-- Appropriate for coursework reproduction, research diagnostics and pipeline demonstration.
+- Appropriate for fixed-split reproduction, research diagnostics and pipeline demonstration.
 - Not appropriate as a direct live-trading recommendation, causal analysis or capacity guarantee.
 - Top-Bottom is mainly a ranking diagnostic because A-share individual-stock shorting is constrained.
 - Daily data do not model queue priority, exact market impact or intraday execution.

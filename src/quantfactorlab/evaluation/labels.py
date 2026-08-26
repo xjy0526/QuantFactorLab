@@ -52,7 +52,7 @@ def make_realized_returns(daily: pd.DataFrame, config: Config) -> pd.Series:
     )
     label = label.sort_index()
     label.name = "label_ret_fwd1"
-    logging.getLogger("alpha_coursework").info(
+    logging.getLogger("quantfactorlab").info(
         "Built forward return labels: count=%s, non_null=%s",
         len(label),
         int(label.notna().sum()),
@@ -78,7 +78,7 @@ def align_features_labels(
         X, y with identical (date, symbol) index and no look-ahead leakage.
     """
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     X = _ensure_panel_index(features)
     if isinstance(X, pd.Series):
         X = X.to_frame("score")

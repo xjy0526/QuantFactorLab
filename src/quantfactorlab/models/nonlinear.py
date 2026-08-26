@@ -266,7 +266,7 @@ def train_nonlinear_model(
         else pd.Series(dtype=float, name="nonlinear_score")
     )
 
-    logging.getLogger("alpha_coursework").info("Trained nonlinear model with params=%s", model.selected_params)
+    logging.getLogger("quantfactorlab").info("Trained nonlinear model with params=%s", model.selected_params)
     return ModelResult(
         name="nonlinear",
         estimator=model,
@@ -304,7 +304,7 @@ def train_multifactor_models(
             Fitted Ridge and nonlinear model containers.
     """
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     ensure_output_dirs(config)
     selected_factors = list(dict.fromkeys(selected_factors))
     model_df = prepare_model_data(

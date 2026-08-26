@@ -1,4 +1,4 @@
-"""Optional rolling out-of-sample evaluation kept separate from fixed coursework splits."""
+"""Optional rolling out-of-sample evaluation kept separate from fixed research splits."""
 
 from __future__ import annotations
 
@@ -162,7 +162,7 @@ def write_walk_forward_methodology(path: Path, folds: Sequence[WalkForwardFold])
     lines = [
         "# Walk-Forward Split Audit",
         "",
-        "This optional analysis does not replace the fixed coursework split.",
+        "This optional analysis does not replace the fixed research split.",
         "",
     ]
     for fold in folds:

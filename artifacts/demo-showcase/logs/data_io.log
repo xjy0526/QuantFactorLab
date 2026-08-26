@@ -1,144 +1,144 @@
-2026-08-26 08:23:40 | INFO | alpha_coursework | DATA_DIR: <LOCAL_DATA_ROOT>
-2026-08-26 08:23:40 | INFO | alpha_coursework | OUTPUT_DIR: <OUTPUT_DIR>
-2026-08-26 08:23:40 | INFO | alpha_coursework | 本文主研究使用本地日频行情数据；Tushare 仅作为可选补数工具，默认未启用。
-2026-08-26 08:23:40 | INFO | alpha_coursework | Factor catalog saved to <PROJECT_ROOT>/docs/FACTOR_CATALOG.md
-2026-08-26 08:23:40 | INFO | alpha_coursework | Data discovery scan_root=<LOCAL_DATA_ROOT>, include_intraday=False, preferred_data_subdir=None, excluded_intraday_like_files=0
-2026-08-26 08:23:40 | INFO | alpha_coursework | Discovered 4 files. File list saved to <OUTPUT_DIR>/tables/discovered_files.csv
-2026-08-26 08:23:40 | INFO | alpha_coursework | Data dictionary inspection uses sample reads with nrows=5000; sample missing rates do not represent full-file missing rates. Full market data is still loaded later for backtests/models.
-2026-08-26 08:23:40 | INFO | alpha_coursework | Inspecting file 1/4: industry.csv
-2026-08-26 08:23:40 | INFO | alpha_coursework | Inspecting file 2/4: market_cap.parquet
-2026-08-26 08:23:40 | INFO | alpha_coursework | Inspecting file 3/4: market_daily.parquet
-2026-08-26 08:23:40 | INFO | alpha_coursework | Inspecting file 4/4: stock_info.csv
-2026-08-26 08:23:40 | INFO | alpha_coursework | Data dictionary saved to <OUTPUT_DIR>/tables/data_dictionary.csv
-2026-08-26 08:23:40 | INFO | alpha_coursework | 本文主研究使用本地日频行情数据；Tushare 仅作为可选补数工具，默认未启用。
-2026-08-26 08:23:40 | INFO | alpha_coursework | Unable to infer local data coverage from filenames; will rely on actual date values when available.
-2026-08-26 08:23:40 | INFO | alpha_coursework | Content-based actual data coverage: actual_min_date=2017-01-02, actual_max_date=2018-05-18.
-2026-08-26 08:23:40 | INFO | alpha_coursework | Coverage target uses natural_date_range: required_first_date=2017-01-02, required_last_date=2018-05-18.
-2026-08-26 08:23:40 | WARNING | alpha_coursework | 缺少可降级字段，不中断程序: turnover, market_cap, industry, announcement_date, effective_date
-2026-08-26 08:23:40 | INFO | alpha_coursework | Field mapping saved to <OUTPUT_DIR>/tables/field_mapping.csv
-2026-08-26 08:23:40 | INFO | alpha_coursework | Skipped non-primary-market files before loading: {'industry': 1, 'market_cap': 1, 'stock_info': 1}
-2026-08-26 08:23:40 | INFO | alpha_coursework | Loading market file 1/1: market_daily.parquet role=market_daily
-2026-08-26 08:23:40 | INFO | alpha_coursework | Loaded canonical market panel with streaming aggregation: shape=(28363, 16)
-2026-08-26 08:23:40 | INFO | alpha_coursework | Loading supplemental file role=industry: industry.csv
-2026-08-26 08:23:40 | INFO | alpha_coursework | Loading supplemental file role=market_cap: market_cap.parquet
-2026-08-26 08:23:40 | INFO | alpha_coursework | Loading supplemental file role=stock_info: stock_info.csv
-2026-08-26 08:23:40 | INFO | alpha_coursework | Supplemental role=market_cap loaded rows=28363
-2026-08-26 08:23:40 | INFO | alpha_coursework | Supplemental role=industry loaded rows=87
-2026-08-26 08:23:40 | INFO | alpha_coursework | Supplemental role=stock_info loaded rows=80
-2026-08-26 08:23:40 | INFO | alpha_coursework | Supplemental merge audit saved to <OUTPUT_DIR>/tables/supplemental_merge_audit.csv: [{'supplemental_type': 'market_cap', 'found': True, 'rows': 28363, 'coverage_ratio': 0.997179423897331, 'time_aligned': True, 'notes': '市值表按 code/date 严格 backward asof；T 日仅使用 T 日之前最近市值，合并前主行情行数 28363。', 'data_type': 'market_cap', 'files_found': 1, 'rows_loaded': 28363, 'matched_rows': 28283, 'coverage': 0.997179423897331, 'point_in_time_aligned': True, 'merge_method': 'merge_asof by code/date, backward, exact match disabled'}, {'supplemental_type': 'industry', 'found': True, 'rows': 87, 'coverage_ratio': 1.0, 'time_aligned': True, 'notes': '行业表按 code 分组，以公告日与生效日较晚者作为 available_date，并对 date 做 backward asof。', 'data_type': 'industry', 'files_found': 1, 'rows_loaded': 87, 'matched_rows': 28363, 'coverage': 1.0, 'point_in_time_aligned': True, 'merge_method': 'merge_asof by code/date, backward'}, {'supplemental_type': 'stock_info', 'found': True, 'rows': 80, 'coverage_ratio': 1.0, 'time_aligned': False, 'notes': '股票基本信息按 code 合并 list_date/name；静态 is_st 不回填历史日期，避免使用未来状态。', 'data_type': 'stock_info', 'files_found': 1, 'rows_loaded': 80, 'matched_rows': 28363, 'coverage': 1.0, 'point_in_time_aligned': False, 'merge_method': 'left join on code'}]
-2026-08-26 08:23:40 | INFO | alpha_coursework | Inferred input frequency: daily
-2026-08-26 08:23:40 | INFO | alpha_coursework | Using adj_factor to calculate adjusted prices.
-2026-08-26 08:23:40 | INFO | alpha_coursework | Preprocessed daily panel: rows=28363, codes=80, dates=360, tradable_ratio=0.9802
-2026-08-26 08:23:40 | INFO | alpha_coursework | Actual data range saved to <OUTPUT_DIR>/tables/actual_data_range.csv: actual_min_date=2017-01-02, actual_max_date=2018-05-18, required_start=2017-01-02, required_end=2018-05-18, required_source=natural_date_range, passed=True.
-2026-08-26 08:23:40 | INFO | alpha_coursework | Data quality report saved: {'json': PosixPath('<PROJECT_ROOT>/artifacts/demo-showcase/data_quality.json'), 'csv': PosixPath('<PROJECT_ROOT>/artifacts/demo-showcase/data_quality.csv'), 'markdown': PosixPath('<PROJECT_ROOT>/artifacts/demo-showcase/data_quality.md')}
-2026-08-26 08:23:40 | INFO | alpha_coursework | Privacy-safe data fingerprint saved to <PROJECT_ROOT>/artifacts/demo-showcase/data_fingerprint.json
-2026-08-26 08:23:40 | WARNING | alpha_coursework | Skipping factors with unavailable dependencies: {'neg_turnover_20': ('turnover',), 'turnover_change_5_20': ('turnover',), 'neg_turnover_std_20': ('turnover',), 'ret_turn_corr_20': ('turnover',)}
-2026-08-26 08:23:40 | WARNING | alpha_coursework | 缺少 turnover，跳过依赖该字段的可选因子。
-2026-08-26 08:23:41 | INFO | alpha_coursework | Factor definition saved to <OUTPUT_DIR>/tables/factor_definition.csv
-2026-08-26 08:23:41 | INFO | alpha_coursework | Computed 32 raw price-volume factors. Raw factors saved to <OUTPUT_DIR>/tables/factors_raw.parquet. These factors are not lagged yet.
-2026-08-26 08:23:41 | INFO | alpha_coursework | Applied the unique factor lag stage: 1 trading day(s); alignment audit rows=15.
-2026-08-26 08:23:53 | INFO | alpha_coursework | Neutralizing factors by date: industry=True, market_cap=True.
-2026-08-26 08:23:59 | WARNING | alpha_coursework | Factor preprocessing recorded 2999 warning events; details saved to <OUTPUT_DIR>/tables/factor_preprocess_warnings.csv; first summary rows: [{'stage': 'cross_section_zscore', 'factor': 'amount_ratio_5_20', 'n_events': 20}, {'stage': 'cross_section_zscore', 'factor': 'body_strength', 'n_events': 1}, {'stage': 'cross_section_zscore', 'factor': 'close_ma20', 'n_events': 20}, {'stage': 'cross_section_zscore', 'factor': 'close_position', 'n_events': 1}, {'stage': 'cross_section_zscore', 'factor': 'high_120_ratio', 'n_events': 120}, {'stage': 'cross_section_zscore', 'factor': 'intraday_ret', 'n_events': 1}, {'stage': 'cross_section_zscore', 'factor': 'lower_shadow', 'n_events': 1}, {'stage': 'cross_section_zscore', 'factor': 'ma5_ma20', 'n_events': 20}, {'stage': 'cross_section_zscore', 'factor': 'minret_20', 'n_events': 21}, {'stage': 'cross_section_zscore', 'factor': 'mom_10', 'n_events': 11}]
-2026-08-26 08:23:59 | INFO | alpha_coursework | Processed factors saved to <OUTPUT_DIR>/tables/factors_processed.parquet. shape=(28363, 67), factor_count=32, average_non_null_ratio=0.9511
-2026-08-26 08:23:59 | INFO | alpha_coursework | Built forward return labels: count=28363, non_null=28283
-2026-08-26 08:23:59 | INFO | alpha_coursework | Example backtest skipped by default. Use --run-example-backtest for validation-period diagnostic plots only.
-2026-08-26 08:23:59 | INFO | alpha_coursework | Evaluating 32 factors on validation period 2017-11-01 to 2018-01-31; correlation uses train period 2017-01-02 to 2017-10-31.
-2026-08-26 08:23:59 | INFO | alpha_coursework | mom_5 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:23:59 | INFO | alpha_coursework | mom_10 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:00 | INFO | alpha_coursework | mom_20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:00 | INFO | alpha_coursework | rev_5 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:00 | INFO | alpha_coursework | rev_20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:00 | INFO | alpha_coursework | ma5_ma20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:00 | INFO | alpha_coursework | close_ma20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:00 | INFO | alpha_coursework | high_120_ratio backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:00 | INFO | alpha_coursework | neg_vol_10 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:00 | INFO | alpha_coursework | neg_vol_20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:00 | INFO | alpha_coursework | neg_vol_60 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:00 | INFO | alpha_coursework | neg_range_20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:00 | INFO | alpha_coursework | neg_atr_14 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:01 | INFO | alpha_coursework | neg_maxret_20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:01 | INFO | alpha_coursework | minret_20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:01 | INFO | alpha_coursework | ret_skew_20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:01 | INFO | alpha_coursework | neg_ret_kurt_20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:01 | INFO | alpha_coursework | vol_ratio_5_20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:01 | INFO | alpha_coursework | amount_ratio_5_20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:01 | INFO | alpha_coursework | neg_amihud_20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:01 | INFO | alpha_coursework | volume_zscore_20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:01 | INFO | alpha_coursework | ret_vol_corr_20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:01 | INFO | alpha_coursework | price_vol_corr_20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:02 | INFO | alpha_coursework | vwap_deviation backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:02 | INFO | alpha_coursework | obv_slope_20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:02 | INFO | alpha_coursework | volume_weighted_ret_20 backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:02 | INFO | alpha_coursework | intraday_ret backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:02 | INFO | alpha_coursework | overnight_gap backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:02 | INFO | alpha_coursework | close_position backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:02 | INFO | alpha_coursework | upper_shadow backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:02 | INFO | alpha_coursework | lower_shadow backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:02 | INFO | alpha_coursework | body_strength backtest completed: valid_days=66, samples=5257, groups=20
-2026-08-26 08:24:02 | INFO | alpha_coursework | Single-factor summary saved to <OUTPUT_DIR>/tables/single_factor_summary.csv
-2026-08-26 08:24:03 | INFO | alpha_coursework | Factor summary bar chart saved to <OUTPUT_DIR>/figures/single_factor_top_bottom_ann_return.png
-2026-08-26 08:24:03 | INFO | alpha_coursework | Factor summary bar chart saved to <OUTPUT_DIR>/figures/single_factor_top_bottom_ir.png
-2026-08-26 08:24:03 | INFO | alpha_coursework | Factor summary bar chart saved to <OUTPUT_DIR>/figures/single_factor_rankic_mean.png
-2026-08-26 08:24:03 | INFO | alpha_coursework | Factor summary bar chart saved to <OUTPUT_DIR>/figures/single_factor_rankic_ir.png
-2026-08-26 08:24:03 | INFO | alpha_coursework | Factor correlation matrix saved to <OUTPUT_DIR>/tables/factor_corr.csv using method=stacked
-2026-08-26 08:24:03 | INFO | alpha_coursework | Factor correlation heatmap saved to <OUTPUT_DIR>/figures/factor_corr_heatmap.png
-2026-08-26 08:24:03 | INFO | alpha_coursework | Factor selection completed with 15 factors.
-2026-08-26 08:24:03 | INFO | alpha_coursework | Selected 15 factors saved to <OUTPUT_DIR>/tables/selected_factors.csv: ['body_strength', 'mom_10', 'neg_atr_14', 'high_120_ratio', 'obv_slope_20', 'mom_5', 'volume_zscore_20', 'neg_ret_kurt_20', 'lower_shadow', 'vol_ratio_5_20', 'neg_maxret_20', 'neg_amihud_20', 'overnight_gap', 'mom_20', 'price_vol_corr_20']
-2026-08-26 08:24:03 | INFO | alpha_coursework | Factor directions saved to <OUTPUT_DIR>/tables/factor_direction.csv. Negative directions are flipped before model training and test backtests.
-2026-08-26 08:24:03 | INFO | alpha_coursework | Applied factor directions to 32 factors; oriented columns use prefix oriented_.
-2026-08-26 08:24:04 | INFO | alpha_coursework | Processed factors with oriented columns saved to <OUTPUT_DIR>/tables/factors_processed.parquet.
-2026-08-26 08:24:04 | INFO | alpha_coursework | Selected oriented factors saved to <OUTPUT_DIR>/tables/selected_factors.csv: ['oriented_body_strength', 'oriented_mom_10', 'oriented_neg_atr_14', 'oriented_high_120_ratio', 'oriented_obv_slope_20', 'oriented_mom_5', 'oriented_volume_zscore_20', 'oriented_neg_ret_kurt_20', 'oriented_lower_shadow', 'oriented_vol_ratio_5_20', 'oriented_neg_maxret_20', 'oriented_neg_amihud_20', 'oriented_overnight_gap', 'oriented_mom_20', 'oriented_price_vol_corr_20']
-2026-08-26 08:24:04 | INFO | alpha_coursework | Batch single-factor evaluation finished: summary_rows=32, successful_backtests=32, selected_oriented_factors=['oriented_body_strength', 'oriented_mom_10', 'oriented_neg_atr_14', 'oriented_high_120_ratio', 'oriented_obv_slope_20', 'oriented_mom_5', 'oriented_volume_zscore_20', 'oriented_neg_ret_kurt_20', 'oriented_lower_shadow', 'oriented_vol_ratio_5_20', 'oriented_neg_maxret_20', 'oriented_neg_amihud_20', 'oriented_overnight_gap', 'oriented_mom_20', 'oriented_price_vol_corr_20']
-2026-08-26 08:24:04 | INFO | alpha_coursework | Prepared model data: shape=(26207, 20), factors=15, target_mode=excess_return, dates=2017-01-31 to 2018-05-17.
-2026-08-26 08:24:04 | INFO | alpha_coursework | Model split sizes: train=14948, valid=5256, test=6003
-2026-08-26 08:24:04 | INFO | alpha_coursework | Trained Ridge model with params={'alpha': 0.1}
-2026-08-26 08:24:04 | INFO | alpha_coursework | Trained nonlinear model with params={'backend': 'lightgbm', 'max_iter': 20, 'learning_rate': 0.05, 'max_leaf_nodes': 15}
-2026-08-26 08:24:06 | INFO | alpha_coursework | Model scores saved to <OUTPUT_DIR>/tables/model_scores.parquet; canonical predictions saved to <OUTPUT_DIR>/tables/alpha_model_predictions.parquet; prediction metrics saved to <OUTPUT_DIR>/tables/model_prediction_metrics.csv.
-2026-08-26 08:24:06 | INFO | alpha_coursework | Multi-factor model training finished: score_shape=(26207, 24), metrics_rows=9, models=['ridge', 'nonlinear']
-2026-08-26 08:24:06 | INFO | alpha_coursework | equal_weight_model backtest completed: valid_days=76, samples=6003, groups=20
-2026-08-26 08:24:07 | INFO | alpha_coursework | Group NAV figure saved to <OUTPUT_DIR>/figures/equal_weight_model_group_nav.png
-2026-08-26 08:24:07 | INFO | alpha_coursework | Top-Bottom NAV figure saved to <OUTPUT_DIR>/figures/equal_weight_model_top_bottom_nav.png
-2026-08-26 08:24:07 | INFO | alpha_coursework | Backtest CSVs saved: returns=<OUTPUT_DIR>/tables/equal_weight_model_group_returns.csv, metrics=<OUTPUT_DIR>/tables/equal_weight_model_metrics.csv, nav=<OUTPUT_DIR>/tables/equal_weight_model_nav.csv, daily_stats=<OUTPUT_DIR>/tables/equal_weight_model_daily_statistics.csv
-2026-08-26 08:24:07 | INFO | alpha_coursework | linear_model backtest completed: valid_days=76, samples=6003, groups=20
-2026-08-26 08:24:07 | INFO | alpha_coursework | Group NAV figure saved to <OUTPUT_DIR>/figures/linear_model_group_nav.png
-2026-08-26 08:24:07 | INFO | alpha_coursework | Top-Bottom NAV figure saved to <OUTPUT_DIR>/figures/linear_model_top_bottom_nav.png
-2026-08-26 08:24:07 | INFO | alpha_coursework | Backtest CSVs saved: returns=<OUTPUT_DIR>/tables/linear_model_group_returns.csv, metrics=<OUTPUT_DIR>/tables/linear_model_metrics.csv, nav=<OUTPUT_DIR>/tables/linear_model_nav.csv, daily_stats=<OUTPUT_DIR>/tables/linear_model_daily_statistics.csv
-2026-08-26 08:24:07 | WARNING | alpha_coursework | Skipped 13 trading days during 20-group assignment; first examples: [{'date': Timestamp('2018-02-08 00:00:00'), 'sample_count': 80, 'unique_count': 63, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-02-09 00:00:00'), 'sample_count': 80, 'unique_count': 66, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-03-05 00:00:00'), 'sample_count': 80, 'unique_count': 66, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-03-22 00:00:00'), 'sample_count': 80, 'unique_count': 67, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-03-26 00:00:00'), 'sample_count': 79, 'unique_count': 67, 'reason': 'not_all_groups_present_after_assignment'}]
-2026-08-26 08:24:07 | INFO | alpha_coursework | nonlinear_model backtest completed: valid_days=63, samples=4977, groups=20
-2026-08-26 08:24:07 | INFO | alpha_coursework | Group NAV figure saved to <OUTPUT_DIR>/figures/nonlinear_model_group_nav.png
-2026-08-26 08:24:08 | INFO | alpha_coursework | Top-Bottom NAV figure saved to <OUTPUT_DIR>/figures/nonlinear_model_top_bottom_nav.png
-2026-08-26 08:24:08 | INFO | alpha_coursework | Backtest CSVs saved: returns=<OUTPUT_DIR>/tables/nonlinear_model_group_returns.csv, metrics=<OUTPUT_DIR>/tables/nonlinear_model_metrics.csv, nav=<OUTPUT_DIR>/tables/nonlinear_model_nav.csv, daily_stats=<OUTPUT_DIR>/tables/nonlinear_model_daily_statistics.csv
-2026-08-26 08:24:08 | INFO | alpha_coursework | best_single_oriented_body_strength backtest completed: valid_days=76, samples=6005, groups=20
-2026-08-26 08:24:08 | INFO | alpha_coursework | Group NAV figure saved to <OUTPUT_DIR>/figures/best_single_oriented_body_strength_group_nav.png
-2026-08-26 08:24:08 | INFO | alpha_coursework | Top-Bottom NAV figure saved to <OUTPUT_DIR>/figures/best_single_oriented_body_strength_top_bottom_nav.png
-2026-08-26 08:24:08 | INFO | alpha_coursework | Backtest CSVs saved: returns=<OUTPUT_DIR>/tables/best_single_oriented_body_strength_group_returns.csv, metrics=<OUTPUT_DIR>/tables/best_single_oriented_body_strength_metrics.csv, nav=<OUTPUT_DIR>/tables/best_single_oriented_body_strength_nav.csv, daily_stats=<OUTPUT_DIR>/tables/best_single_oriented_body_strength_daily_statistics.csv
-2026-08-26 08:24:08 | INFO | alpha_coursework | Model backtest comparison saved to <OUTPUT_DIR>/tables/model_backtest_comparison.csv
-2026-08-26 08:24:08 | INFO | alpha_coursework | Model Top-Bottom comparison figure saved to <OUTPUT_DIR>/figures/model_top_bottom_comparison.png
-2026-08-26 08:24:09 | INFO | alpha_coursework | Model metric comparison figure saved to <OUTPUT_DIR>/figures/model_metric_comparison.png
-2026-08-26 08:24:09 | INFO | alpha_coursework | 测试集Top-Bottom IR最高：equal_weight_model (3.0544)
-2026-08-26 08:24:09 | INFO | alpha_coursework | 测试集Top-Bottom最大回撤最低：equal_weight_model (0.0475)
-2026-08-26 08:24:09 | INFO | alpha_coursework | 非线性模型是否优于线性模型（按Top-Bottom IR）：是
-2026-08-26 08:24:09 | INFO | alpha_coursework | 多因子模型是否优于最佳单因子（按Top-Bottom IR）：是
-2026-08-26 08:24:09 | INFO | alpha_coursework | Applied market-cap robustness filter using market_cap: quantile=0.30, tradable before=6003, after=4185.
-2026-08-26 08:24:09 | INFO | alpha_coursework | equal_weight_model backtest completed: valid_days=76, samples=4185, groups=20
-2026-08-26 08:24:09 | INFO | alpha_coursework | Applied market-cap robustness filter using market_cap: quantile=0.30, tradable before=6003, after=4185.
-2026-08-26 08:24:09 | INFO | alpha_coursework | linear_model backtest completed: valid_days=76, samples=4185, groups=20
-2026-08-26 08:24:09 | INFO | alpha_coursework | Applied market-cap robustness filter using market_cap: quantile=0.30, tradable before=6003, after=4185.
-2026-08-26 08:24:09 | WARNING | alpha_coursework | Skipped 17 trading days during 20-group assignment; first examples: [{'date': Timestamp('2018-02-02 00:00:00'), 'sample_count': 56, 'unique_count': 45, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-02-13 00:00:00'), 'sample_count': 56, 'unique_count': 46, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-02-15 00:00:00'), 'sample_count': 56, 'unique_count': 47, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-02-19 00:00:00'), 'sample_count': 56, 'unique_count': 46, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-03-14 00:00:00'), 'sample_count': 56, 'unique_count': 50, 'reason': 'not_all_groups_present_after_assignment'}]
-2026-08-26 08:24:09 | INFO | alpha_coursework | nonlinear_model backtest completed: valid_days=59, samples=3246, groups=20
-2026-08-26 08:24:09 | WARNING | alpha_coursework | Skipped 17 trading days during 20-group assignment; first examples: [{'date': Timestamp('2018-02-02 00:00:00'), 'sample_count': 56, 'unique_count': 45, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-02-13 00:00:00'), 'sample_count': 56, 'unique_count': 46, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-02-15 00:00:00'), 'sample_count': 56, 'unique_count': 47, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-02-19 00:00:00'), 'sample_count': 56, 'unique_count': 46, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-03-14 00:00:00'), 'sample_count': 56, 'unique_count': 50, 'reason': 'not_all_groups_present_after_assignment'}]
-2026-08-26 08:24:09 | INFO | alpha_coursework | Applied market-cap robustness filter using market_cap: quantile=0.30, tradable before=6085, after=4243.
-2026-08-26 08:24:10 | INFO | alpha_coursework | best_single_oriented_body_strength backtest completed: valid_days=76, samples=4187, groups=20
-2026-08-26 08:24:10 | INFO | alpha_coursework | Robustness comparison saved to <OUTPUT_DIR>/tables/model_backtest_comparison_robust.csv
-2026-08-26 08:24:10 | INFO | alpha_coursework | Cost-adjusted robustness figure saved to <OUTPUT_DIR>/figures/model_top_bottom_comparison_cost_adjusted.png
-2026-08-26 08:24:10 | INFO | alpha_coursework | Robustness metric comparison figure saved to <OUTPUT_DIR>/figures/model_robustness_metric_comparison.png
-2026-08-26 08:24:10 | INFO | alpha_coursework | Realistic mode enabled: legacy comparison remains unchanged; additional auditable test artifacts will be generated.
-2026-08-26 08:24:14 | INFO | alpha_coursework | Realistic test backtest saved for equal_weight_score under artifacts/demo-showcase-equal_weight_score
-2026-08-26 08:24:17 | INFO | alpha_coursework | Realistic test backtest saved for linear_score under artifacts/demo-showcase-linear_score
-2026-08-26 08:24:17 | WARNING | alpha_coursework | Skipped 13 trading days during 20-group assignment; first examples: [{'date': Timestamp('2018-02-08 00:00:00'), 'sample_count': 80, 'unique_count': 63, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-02-09 00:00:00'), 'sample_count': 80, 'unique_count': 66, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-03-05 00:00:00'), 'sample_count': 80, 'unique_count': 66, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-03-22 00:00:00'), 'sample_count': 80, 'unique_count': 67, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-03-26 00:00:00'), 'sample_count': 79, 'unique_count': 67, 'reason': 'not_all_groups_present_after_assignment'}]
-2026-08-26 08:24:21 | INFO | alpha_coursework | Realistic test backtest saved for nonlinear_score under artifacts/demo-showcase-nonlinear_score
-2026-08-26 08:24:24 | INFO | alpha_coursework | Realistic test backtest saved for oriented_body_strength under artifacts/demo-showcase-oriented_body_strength
-2026-08-26 08:24:24 | INFO | alpha_coursework | Preprocessed sample saved to <OUTPUT_DIR>/tables/preprocessed_sample.parquet; csv head saved to <OUTPUT_DIR>/tables/preprocessed_sample_head.csv; label check saved to <OUTPUT_DIR>/tables/label_alignment_check.csv; loaded shape=(28363, 19), preprocessed shape=(28363, 34), raw factor shape=(28363, 66), processed factor shape=(28363, 67), factor_count=32
-2026-08-26 08:24:24 | INFO | alpha_coursework | Report material saved to <OUTPUT_DIR>/report_material.md
-2026-08-26 08:28:28 | INFO | alpha_coursework | Word report saved to <OUTPUT_DIR>/report.docx
-2026-08-26 08:28:28 | INFO | alpha_coursework | Final submission checklist saved to <OUTPUT_DIR>/final_submission_checklist.txt
+2026-08-26 08:23:40 | INFO | quantfactorlab | DATA_DIR: <LOCAL_DATA_ROOT>
+2026-08-26 08:23:40 | INFO | quantfactorlab | OUTPUT_DIR: <OUTPUT_DIR>
+2026-08-26 08:23:40 | INFO | quantfactorlab | 本文主研究使用本地日频行情数据；Tushare 仅作为可选补数工具，默认未启用。
+2026-08-26 08:23:40 | INFO | quantfactorlab | Factor catalog saved to <PROJECT_ROOT>/docs/FACTOR_CATALOG.md
+2026-08-26 08:23:40 | INFO | quantfactorlab | Data discovery scan_root=<LOCAL_DATA_ROOT>, include_intraday=False, preferred_data_subdir=None, excluded_intraday_like_files=0
+2026-08-26 08:23:40 | INFO | quantfactorlab | Discovered 4 files. File list saved to <OUTPUT_DIR>/tables/discovered_files.csv
+2026-08-26 08:23:40 | INFO | quantfactorlab | Data dictionary inspection uses sample reads with nrows=5000; sample missing rates do not represent full-file missing rates. Full market data is still loaded later for backtests/models.
+2026-08-26 08:23:40 | INFO | quantfactorlab | Inspecting file 1/4: industry.csv
+2026-08-26 08:23:40 | INFO | quantfactorlab | Inspecting file 2/4: market_cap.parquet
+2026-08-26 08:23:40 | INFO | quantfactorlab | Inspecting file 3/4: market_daily.parquet
+2026-08-26 08:23:40 | INFO | quantfactorlab | Inspecting file 4/4: stock_info.csv
+2026-08-26 08:23:40 | INFO | quantfactorlab | Data dictionary saved to <OUTPUT_DIR>/tables/data_dictionary.csv
+2026-08-26 08:23:40 | INFO | quantfactorlab | 本文主研究使用本地日频行情数据；Tushare 仅作为可选补数工具，默认未启用。
+2026-08-26 08:23:40 | INFO | quantfactorlab | Unable to infer local data coverage from filenames; will rely on actual date values when available.
+2026-08-26 08:23:40 | INFO | quantfactorlab | Content-based actual data coverage: actual_min_date=2017-01-02, actual_max_date=2018-05-18.
+2026-08-26 08:23:40 | INFO | quantfactorlab | Coverage target uses natural_date_range: required_first_date=2017-01-02, required_last_date=2018-05-18.
+2026-08-26 08:23:40 | WARNING | quantfactorlab | 缺少可降级字段，不中断程序: turnover, market_cap, industry, announcement_date, effective_date
+2026-08-26 08:23:40 | INFO | quantfactorlab | Field mapping saved to <OUTPUT_DIR>/tables/field_mapping.csv
+2026-08-26 08:23:40 | INFO | quantfactorlab | Skipped non-primary-market files before loading: {'industry': 1, 'market_cap': 1, 'stock_info': 1}
+2026-08-26 08:23:40 | INFO | quantfactorlab | Loading market file 1/1: market_daily.parquet role=market_daily
+2026-08-26 08:23:40 | INFO | quantfactorlab | Loaded canonical market panel with streaming aggregation: shape=(28363, 16)
+2026-08-26 08:23:40 | INFO | quantfactorlab | Loading supplemental file role=industry: industry.csv
+2026-08-26 08:23:40 | INFO | quantfactorlab | Loading supplemental file role=market_cap: market_cap.parquet
+2026-08-26 08:23:40 | INFO | quantfactorlab | Loading supplemental file role=stock_info: stock_info.csv
+2026-08-26 08:23:40 | INFO | quantfactorlab | Supplemental role=market_cap loaded rows=28363
+2026-08-26 08:23:40 | INFO | quantfactorlab | Supplemental role=industry loaded rows=87
+2026-08-26 08:23:40 | INFO | quantfactorlab | Supplemental role=stock_info loaded rows=80
+2026-08-26 08:23:40 | INFO | quantfactorlab | Supplemental merge audit saved to <OUTPUT_DIR>/tables/supplemental_merge_audit.csv: [{'supplemental_type': 'market_cap', 'found': True, 'rows': 28363, 'coverage_ratio': 0.997179423897331, 'time_aligned': True, 'notes': '市值表按 code/date 严格 backward asof；T 日仅使用 T 日之前最近市值，合并前主行情行数 28363。', 'data_type': 'market_cap', 'files_found': 1, 'rows_loaded': 28363, 'matched_rows': 28283, 'coverage': 0.997179423897331, 'point_in_time_aligned': True, 'merge_method': 'merge_asof by code/date, backward, exact match disabled'}, {'supplemental_type': 'industry', 'found': True, 'rows': 87, 'coverage_ratio': 1.0, 'time_aligned': True, 'notes': '行业表按 code 分组，以公告日与生效日较晚者作为 available_date，并对 date 做 backward asof。', 'data_type': 'industry', 'files_found': 1, 'rows_loaded': 87, 'matched_rows': 28363, 'coverage': 1.0, 'point_in_time_aligned': True, 'merge_method': 'merge_asof by code/date, backward'}, {'supplemental_type': 'stock_info', 'found': True, 'rows': 80, 'coverage_ratio': 1.0, 'time_aligned': False, 'notes': '股票基本信息按 code 合并 list_date/name；静态 is_st 不回填历史日期，避免使用未来状态。', 'data_type': 'stock_info', 'files_found': 1, 'rows_loaded': 80, 'matched_rows': 28363, 'coverage': 1.0, 'point_in_time_aligned': False, 'merge_method': 'left join on code'}]
+2026-08-26 08:23:40 | INFO | quantfactorlab | Inferred input frequency: daily
+2026-08-26 08:23:40 | INFO | quantfactorlab | Using adj_factor to calculate adjusted prices.
+2026-08-26 08:23:40 | INFO | quantfactorlab | Preprocessed daily panel: rows=28363, codes=80, dates=360, tradable_ratio=0.9802
+2026-08-26 08:23:40 | INFO | quantfactorlab | Actual data range saved to <OUTPUT_DIR>/tables/actual_data_range.csv: actual_min_date=2017-01-02, actual_max_date=2018-05-18, required_start=2017-01-02, required_end=2018-05-18, required_source=natural_date_range, passed=True.
+2026-08-26 08:23:40 | INFO | quantfactorlab | Data quality report saved: {'json': PosixPath('<PROJECT_ROOT>/artifacts/demo-showcase/data_quality.json'), 'csv': PosixPath('<PROJECT_ROOT>/artifacts/demo-showcase/data_quality.csv'), 'markdown': PosixPath('<PROJECT_ROOT>/artifacts/demo-showcase/data_quality.md')}
+2026-08-26 08:23:40 | INFO | quantfactorlab | Privacy-safe data fingerprint saved to <PROJECT_ROOT>/artifacts/demo-showcase/data_fingerprint.json
+2026-08-26 08:23:40 | WARNING | quantfactorlab | Skipping factors with unavailable dependencies: {'neg_turnover_20': ('turnover',), 'turnover_change_5_20': ('turnover',), 'neg_turnover_std_20': ('turnover',), 'ret_turn_corr_20': ('turnover',)}
+2026-08-26 08:23:40 | WARNING | quantfactorlab | 缺少 turnover，跳过依赖该字段的可选因子。
+2026-08-26 08:23:41 | INFO | quantfactorlab | Factor definition saved to <OUTPUT_DIR>/tables/factor_definition.csv
+2026-08-26 08:23:41 | INFO | quantfactorlab | Computed 32 raw price-volume factors. Raw factors saved to <OUTPUT_DIR>/tables/factors_raw.parquet. These factors are not lagged yet.
+2026-08-26 08:23:41 | INFO | quantfactorlab | Applied the unique factor lag stage: 1 trading day(s); alignment audit rows=15.
+2026-08-26 08:23:53 | INFO | quantfactorlab | Neutralizing factors by date: industry=True, market_cap=True.
+2026-08-26 08:23:59 | WARNING | quantfactorlab | Factor preprocessing recorded 2999 warning events; details saved to <OUTPUT_DIR>/tables/factor_preprocess_warnings.csv; first summary rows: [{'stage': 'cross_section_zscore', 'factor': 'amount_ratio_5_20', 'n_events': 20}, {'stage': 'cross_section_zscore', 'factor': 'body_strength', 'n_events': 1}, {'stage': 'cross_section_zscore', 'factor': 'close_ma20', 'n_events': 20}, {'stage': 'cross_section_zscore', 'factor': 'close_position', 'n_events': 1}, {'stage': 'cross_section_zscore', 'factor': 'high_120_ratio', 'n_events': 120}, {'stage': 'cross_section_zscore', 'factor': 'intraday_ret', 'n_events': 1}, {'stage': 'cross_section_zscore', 'factor': 'lower_shadow', 'n_events': 1}, {'stage': 'cross_section_zscore', 'factor': 'ma5_ma20', 'n_events': 20}, {'stage': 'cross_section_zscore', 'factor': 'minret_20', 'n_events': 21}, {'stage': 'cross_section_zscore', 'factor': 'mom_10', 'n_events': 11}]
+2026-08-26 08:23:59 | INFO | quantfactorlab | Processed factors saved to <OUTPUT_DIR>/tables/factors_processed.parquet. shape=(28363, 67), factor_count=32, average_non_null_ratio=0.9511
+2026-08-26 08:23:59 | INFO | quantfactorlab | Built forward return labels: count=28363, non_null=28283
+2026-08-26 08:23:59 | INFO | quantfactorlab | Example backtest skipped by default. Use --run-example-backtest for validation-period diagnostic plots only.
+2026-08-26 08:23:59 | INFO | quantfactorlab | Evaluating 32 factors on validation period 2017-11-01 to 2018-01-31; correlation uses train period 2017-01-02 to 2017-10-31.
+2026-08-26 08:23:59 | INFO | quantfactorlab | mom_5 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:23:59 | INFO | quantfactorlab | mom_10 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:00 | INFO | quantfactorlab | mom_20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:00 | INFO | quantfactorlab | rev_5 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:00 | INFO | quantfactorlab | rev_20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:00 | INFO | quantfactorlab | ma5_ma20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:00 | INFO | quantfactorlab | close_ma20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:00 | INFO | quantfactorlab | high_120_ratio backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:00 | INFO | quantfactorlab | neg_vol_10 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:00 | INFO | quantfactorlab | neg_vol_20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:00 | INFO | quantfactorlab | neg_vol_60 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:00 | INFO | quantfactorlab | neg_range_20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:00 | INFO | quantfactorlab | neg_atr_14 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:01 | INFO | quantfactorlab | neg_maxret_20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:01 | INFO | quantfactorlab | minret_20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:01 | INFO | quantfactorlab | ret_skew_20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:01 | INFO | quantfactorlab | neg_ret_kurt_20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:01 | INFO | quantfactorlab | vol_ratio_5_20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:01 | INFO | quantfactorlab | amount_ratio_5_20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:01 | INFO | quantfactorlab | neg_amihud_20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:01 | INFO | quantfactorlab | volume_zscore_20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:01 | INFO | quantfactorlab | ret_vol_corr_20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:01 | INFO | quantfactorlab | price_vol_corr_20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:02 | INFO | quantfactorlab | vwap_deviation backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:02 | INFO | quantfactorlab | obv_slope_20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:02 | INFO | quantfactorlab | volume_weighted_ret_20 backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:02 | INFO | quantfactorlab | intraday_ret backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:02 | INFO | quantfactorlab | overnight_gap backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:02 | INFO | quantfactorlab | close_position backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:02 | INFO | quantfactorlab | upper_shadow backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:02 | INFO | quantfactorlab | lower_shadow backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:02 | INFO | quantfactorlab | body_strength backtest completed: valid_days=66, samples=5257, groups=20
+2026-08-26 08:24:02 | INFO | quantfactorlab | Single-factor summary saved to <OUTPUT_DIR>/tables/single_factor_summary.csv
+2026-08-26 08:24:03 | INFO | quantfactorlab | Factor summary bar chart saved to <OUTPUT_DIR>/figures/single_factor_top_bottom_ann_return.png
+2026-08-26 08:24:03 | INFO | quantfactorlab | Factor summary bar chart saved to <OUTPUT_DIR>/figures/single_factor_top_bottom_ir.png
+2026-08-26 08:24:03 | INFO | quantfactorlab | Factor summary bar chart saved to <OUTPUT_DIR>/figures/single_factor_rankic_mean.png
+2026-08-26 08:24:03 | INFO | quantfactorlab | Factor summary bar chart saved to <OUTPUT_DIR>/figures/single_factor_rankic_ir.png
+2026-08-26 08:24:03 | INFO | quantfactorlab | Factor correlation matrix saved to <OUTPUT_DIR>/tables/factor_corr.csv using method=stacked
+2026-08-26 08:24:03 | INFO | quantfactorlab | Factor correlation heatmap saved to <OUTPUT_DIR>/figures/factor_corr_heatmap.png
+2026-08-26 08:24:03 | INFO | quantfactorlab | Factor selection completed with 15 factors.
+2026-08-26 08:24:03 | INFO | quantfactorlab | Selected 15 factors saved to <OUTPUT_DIR>/tables/selected_factors.csv: ['body_strength', 'mom_10', 'neg_atr_14', 'high_120_ratio', 'obv_slope_20', 'mom_5', 'volume_zscore_20', 'neg_ret_kurt_20', 'lower_shadow', 'vol_ratio_5_20', 'neg_maxret_20', 'neg_amihud_20', 'overnight_gap', 'mom_20', 'price_vol_corr_20']
+2026-08-26 08:24:03 | INFO | quantfactorlab | Factor directions saved to <OUTPUT_DIR>/tables/factor_direction.csv. Negative directions are flipped before model training and test backtests.
+2026-08-26 08:24:03 | INFO | quantfactorlab | Applied factor directions to 32 factors; oriented columns use prefix oriented_.
+2026-08-26 08:24:04 | INFO | quantfactorlab | Processed factors with oriented columns saved to <OUTPUT_DIR>/tables/factors_processed.parquet.
+2026-08-26 08:24:04 | INFO | quantfactorlab | Selected oriented factors saved to <OUTPUT_DIR>/tables/selected_factors.csv: ['oriented_body_strength', 'oriented_mom_10', 'oriented_neg_atr_14', 'oriented_high_120_ratio', 'oriented_obv_slope_20', 'oriented_mom_5', 'oriented_volume_zscore_20', 'oriented_neg_ret_kurt_20', 'oriented_lower_shadow', 'oriented_vol_ratio_5_20', 'oriented_neg_maxret_20', 'oriented_neg_amihud_20', 'oriented_overnight_gap', 'oriented_mom_20', 'oriented_price_vol_corr_20']
+2026-08-26 08:24:04 | INFO | quantfactorlab | Batch single-factor evaluation finished: summary_rows=32, successful_backtests=32, selected_oriented_factors=['oriented_body_strength', 'oriented_mom_10', 'oriented_neg_atr_14', 'oriented_high_120_ratio', 'oriented_obv_slope_20', 'oriented_mom_5', 'oriented_volume_zscore_20', 'oriented_neg_ret_kurt_20', 'oriented_lower_shadow', 'oriented_vol_ratio_5_20', 'oriented_neg_maxret_20', 'oriented_neg_amihud_20', 'oriented_overnight_gap', 'oriented_mom_20', 'oriented_price_vol_corr_20']
+2026-08-26 08:24:04 | INFO | quantfactorlab | Prepared model data: shape=(26207, 20), factors=15, target_mode=excess_return, dates=2017-01-31 to 2018-05-17.
+2026-08-26 08:24:04 | INFO | quantfactorlab | Model split sizes: train=14948, valid=5256, test=6003
+2026-08-26 08:24:04 | INFO | quantfactorlab | Trained Ridge model with params={'alpha': 0.1}
+2026-08-26 08:24:04 | INFO | quantfactorlab | Trained nonlinear model with params={'backend': 'lightgbm', 'max_iter': 20, 'learning_rate': 0.05, 'max_leaf_nodes': 15}
+2026-08-26 08:24:06 | INFO | quantfactorlab | Model scores saved to <OUTPUT_DIR>/tables/model_scores.parquet; canonical predictions saved to <OUTPUT_DIR>/tables/alpha_model_predictions.parquet; prediction metrics saved to <OUTPUT_DIR>/tables/model_prediction_metrics.csv.
+2026-08-26 08:24:06 | INFO | quantfactorlab | Multi-factor model training finished: score_shape=(26207, 24), metrics_rows=9, models=['ridge', 'nonlinear']
+2026-08-26 08:24:06 | INFO | quantfactorlab | equal_weight_model backtest completed: valid_days=76, samples=6003, groups=20
+2026-08-26 08:24:07 | INFO | quantfactorlab | Group NAV figure saved to <OUTPUT_DIR>/figures/equal_weight_model_group_nav.png
+2026-08-26 08:24:07 | INFO | quantfactorlab | Top-Bottom NAV figure saved to <OUTPUT_DIR>/figures/equal_weight_model_top_bottom_nav.png
+2026-08-26 08:24:07 | INFO | quantfactorlab | Backtest CSVs saved: returns=<OUTPUT_DIR>/tables/equal_weight_model_group_returns.csv, metrics=<OUTPUT_DIR>/tables/equal_weight_model_metrics.csv, nav=<OUTPUT_DIR>/tables/equal_weight_model_nav.csv, daily_stats=<OUTPUT_DIR>/tables/equal_weight_model_daily_statistics.csv
+2026-08-26 08:24:07 | INFO | quantfactorlab | linear_model backtest completed: valid_days=76, samples=6003, groups=20
+2026-08-26 08:24:07 | INFO | quantfactorlab | Group NAV figure saved to <OUTPUT_DIR>/figures/linear_model_group_nav.png
+2026-08-26 08:24:07 | INFO | quantfactorlab | Top-Bottom NAV figure saved to <OUTPUT_DIR>/figures/linear_model_top_bottom_nav.png
+2026-08-26 08:24:07 | INFO | quantfactorlab | Backtest CSVs saved: returns=<OUTPUT_DIR>/tables/linear_model_group_returns.csv, metrics=<OUTPUT_DIR>/tables/linear_model_metrics.csv, nav=<OUTPUT_DIR>/tables/linear_model_nav.csv, daily_stats=<OUTPUT_DIR>/tables/linear_model_daily_statistics.csv
+2026-08-26 08:24:07 | WARNING | quantfactorlab | Skipped 13 trading days during 20-group assignment; first examples: [{'date': Timestamp('2018-02-08 00:00:00'), 'sample_count': 80, 'unique_count': 63, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-02-09 00:00:00'), 'sample_count': 80, 'unique_count': 66, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-03-05 00:00:00'), 'sample_count': 80, 'unique_count': 66, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-03-22 00:00:00'), 'sample_count': 80, 'unique_count': 67, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-03-26 00:00:00'), 'sample_count': 79, 'unique_count': 67, 'reason': 'not_all_groups_present_after_assignment'}]
+2026-08-26 08:24:07 | INFO | quantfactorlab | nonlinear_model backtest completed: valid_days=63, samples=4977, groups=20
+2026-08-26 08:24:07 | INFO | quantfactorlab | Group NAV figure saved to <OUTPUT_DIR>/figures/nonlinear_model_group_nav.png
+2026-08-26 08:24:08 | INFO | quantfactorlab | Top-Bottom NAV figure saved to <OUTPUT_DIR>/figures/nonlinear_model_top_bottom_nav.png
+2026-08-26 08:24:08 | INFO | quantfactorlab | Backtest CSVs saved: returns=<OUTPUT_DIR>/tables/nonlinear_model_group_returns.csv, metrics=<OUTPUT_DIR>/tables/nonlinear_model_metrics.csv, nav=<OUTPUT_DIR>/tables/nonlinear_model_nav.csv, daily_stats=<OUTPUT_DIR>/tables/nonlinear_model_daily_statistics.csv
+2026-08-26 08:24:08 | INFO | quantfactorlab | best_single_oriented_body_strength backtest completed: valid_days=76, samples=6005, groups=20
+2026-08-26 08:24:08 | INFO | quantfactorlab | Group NAV figure saved to <OUTPUT_DIR>/figures/best_single_oriented_body_strength_group_nav.png
+2026-08-26 08:24:08 | INFO | quantfactorlab | Top-Bottom NAV figure saved to <OUTPUT_DIR>/figures/best_single_oriented_body_strength_top_bottom_nav.png
+2026-08-26 08:24:08 | INFO | quantfactorlab | Backtest CSVs saved: returns=<OUTPUT_DIR>/tables/best_single_oriented_body_strength_group_returns.csv, metrics=<OUTPUT_DIR>/tables/best_single_oriented_body_strength_metrics.csv, nav=<OUTPUT_DIR>/tables/best_single_oriented_body_strength_nav.csv, daily_stats=<OUTPUT_DIR>/tables/best_single_oriented_body_strength_daily_statistics.csv
+2026-08-26 08:24:08 | INFO | quantfactorlab | Model backtest comparison saved to <OUTPUT_DIR>/tables/model_backtest_comparison.csv
+2026-08-26 08:24:08 | INFO | quantfactorlab | Model Top-Bottom comparison figure saved to <OUTPUT_DIR>/figures/model_top_bottom_comparison.png
+2026-08-26 08:24:09 | INFO | quantfactorlab | Model metric comparison figure saved to <OUTPUT_DIR>/figures/model_metric_comparison.png
+2026-08-26 08:24:09 | INFO | quantfactorlab | 测试集Top-Bottom IR最高：equal_weight_model (3.0544)
+2026-08-26 08:24:09 | INFO | quantfactorlab | 测试集Top-Bottom最大回撤最低：equal_weight_model (0.0475)
+2026-08-26 08:24:09 | INFO | quantfactorlab | 非线性模型是否优于线性模型（按Top-Bottom IR）：是
+2026-08-26 08:24:09 | INFO | quantfactorlab | 多因子模型是否优于最佳单因子（按Top-Bottom IR）：是
+2026-08-26 08:24:09 | INFO | quantfactorlab | Applied market-cap robustness filter using market_cap: quantile=0.30, tradable before=6003, after=4185.
+2026-08-26 08:24:09 | INFO | quantfactorlab | equal_weight_model backtest completed: valid_days=76, samples=4185, groups=20
+2026-08-26 08:24:09 | INFO | quantfactorlab | Applied market-cap robustness filter using market_cap: quantile=0.30, tradable before=6003, after=4185.
+2026-08-26 08:24:09 | INFO | quantfactorlab | linear_model backtest completed: valid_days=76, samples=4185, groups=20
+2026-08-26 08:24:09 | INFO | quantfactorlab | Applied market-cap robustness filter using market_cap: quantile=0.30, tradable before=6003, after=4185.
+2026-08-26 08:24:09 | WARNING | quantfactorlab | Skipped 17 trading days during 20-group assignment; first examples: [{'date': Timestamp('2018-02-02 00:00:00'), 'sample_count': 56, 'unique_count': 45, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-02-13 00:00:00'), 'sample_count': 56, 'unique_count': 46, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-02-15 00:00:00'), 'sample_count': 56, 'unique_count': 47, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-02-19 00:00:00'), 'sample_count': 56, 'unique_count': 46, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-03-14 00:00:00'), 'sample_count': 56, 'unique_count': 50, 'reason': 'not_all_groups_present_after_assignment'}]
+2026-08-26 08:24:09 | INFO | quantfactorlab | nonlinear_model backtest completed: valid_days=59, samples=3246, groups=20
+2026-08-26 08:24:09 | WARNING | quantfactorlab | Skipped 17 trading days during 20-group assignment; first examples: [{'date': Timestamp('2018-02-02 00:00:00'), 'sample_count': 56, 'unique_count': 45, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-02-13 00:00:00'), 'sample_count': 56, 'unique_count': 46, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-02-15 00:00:00'), 'sample_count': 56, 'unique_count': 47, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-02-19 00:00:00'), 'sample_count': 56, 'unique_count': 46, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-03-14 00:00:00'), 'sample_count': 56, 'unique_count': 50, 'reason': 'not_all_groups_present_after_assignment'}]
+2026-08-26 08:24:09 | INFO | quantfactorlab | Applied market-cap robustness filter using market_cap: quantile=0.30, tradable before=6085, after=4243.
+2026-08-26 08:24:10 | INFO | quantfactorlab | best_single_oriented_body_strength backtest completed: valid_days=76, samples=4187, groups=20
+2026-08-26 08:24:10 | INFO | quantfactorlab | Robustness comparison saved to <OUTPUT_DIR>/tables/model_backtest_comparison_robust.csv
+2026-08-26 08:24:10 | INFO | quantfactorlab | Cost-adjusted robustness figure saved to <OUTPUT_DIR>/figures/model_top_bottom_comparison_cost_adjusted.png
+2026-08-26 08:24:10 | INFO | quantfactorlab | Robustness metric comparison figure saved to <OUTPUT_DIR>/figures/model_robustness_metric_comparison.png
+2026-08-26 08:24:10 | INFO | quantfactorlab | Realistic mode enabled: legacy comparison remains unchanged; additional auditable test artifacts will be generated.
+2026-08-26 08:24:14 | INFO | quantfactorlab | Realistic test backtest saved for equal_weight_score under artifacts/demo-showcase-equal_weight_score
+2026-08-26 08:24:17 | INFO | quantfactorlab | Realistic test backtest saved for linear_score under artifacts/demo-showcase-linear_score
+2026-08-26 08:24:17 | WARNING | quantfactorlab | Skipped 13 trading days during 20-group assignment; first examples: [{'date': Timestamp('2018-02-08 00:00:00'), 'sample_count': 80, 'unique_count': 63, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-02-09 00:00:00'), 'sample_count': 80, 'unique_count': 66, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-03-05 00:00:00'), 'sample_count': 80, 'unique_count': 66, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-03-22 00:00:00'), 'sample_count': 80, 'unique_count': 67, 'reason': 'not_all_groups_present_after_assignment'}, {'date': Timestamp('2018-03-26 00:00:00'), 'sample_count': 79, 'unique_count': 67, 'reason': 'not_all_groups_present_after_assignment'}]
+2026-08-26 08:24:21 | INFO | quantfactorlab | Realistic test backtest saved for nonlinear_score under artifacts/demo-showcase-nonlinear_score
+2026-08-26 08:24:24 | INFO | quantfactorlab | Realistic test backtest saved for oriented_body_strength under artifacts/demo-showcase-oriented_body_strength
+2026-08-26 08:24:24 | INFO | quantfactorlab | Preprocessed sample saved to <OUTPUT_DIR>/tables/preprocessed_sample.parquet; csv head saved to <OUTPUT_DIR>/tables/preprocessed_sample_head.csv; label check saved to <OUTPUT_DIR>/tables/label_alignment_check.csv; loaded shape=(28363, 19), preprocessed shape=(28363, 34), raw factor shape=(28363, 66), processed factor shape=(28363, 67), factor_count=32
+2026-08-26 08:24:24 | INFO | quantfactorlab | Report material saved to <OUTPUT_DIR>/report_material.md
+2026-08-26 08:28:28 | INFO | quantfactorlab | Word report saved to <OUTPUT_DIR>/report.docx
+2026-08-26 08:28:28 | INFO | quantfactorlab | Final submission checklist saved to <OUTPUT_DIR>/final_submission_checklist.txt

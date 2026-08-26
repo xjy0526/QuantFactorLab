@@ -4,9 +4,9 @@
 
 ## 1. 真实结果尚不能作为外部业绩证据
 
-最近一次本地 Real run 已完成，但 `return_label_adjustment_consistency` 审计失败：部分 forward label 与数据源收益存在显著差异。在复权口径、源收益定义和重跑结果全部确认前，仓库中的历史真实收益、IR 和回撤不得用于简历或有效性结论。
+最近一次本地 Real run 已完成，但 `return_label_adjustment_consistency` 审计失败：部分 forward label 与数据源收益存在显著差异。在复权口径、源收益定义和重跑结果全部确认前，仓库中的历史真实收益、IR 和回撤不得用于有效性结论。
 
-当前处理：主 README 只展示可追溯的 Demo 工程证据；[`RESUME_EVIDENCE.md`](RESUME_EVIDENCE.md) 保留真实运行后的明确占位符。
+当前处理：主 README 只展示可追溯的 Demo 工程证据；[`RESEARCH_EVIDENCE.md`](RESEARCH_EVIDENCE.md) 记录研究证据边界。
 
 ## 2. 数据供应商字段语义仍需人工确认
 

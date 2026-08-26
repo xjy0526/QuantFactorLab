@@ -16,7 +16,7 @@ from quantfactorlab.evaluation.experiment import (
     finalize_experiment_artifacts,
     initialize_experiment_artifacts,
 )
-from quantfactorlab.evaluation.research_reporting import generate_research_report, generate_resume_evidence
+from quantfactorlab.evaluation.research_reporting import generate_research_evidence, generate_research_report
 from quantfactorlab.models.model_card import build_model_card
 
 
@@ -122,7 +122,7 @@ def test_demo_evidence_never_contains_simulated_performance(tmp_path: Path) -> N
         source_description="Synthetic test data.",
         completed=False,
     )
-    evidence = (tmp_path / "docs" / "RESUME_EVIDENCE.md").read_text(encoding="utf-8")
+    evidence = (tmp_path / "docs" / "RESEARCH_EVIDENCE.md").read_text(encoding="utf-8")
     manifest = json.loads((tmp_path / "artifacts" / str(config.run_id) / "manifest.json").read_text())
     assert "0.999" not in evidence
     assert "9.999" not in evidence
@@ -152,7 +152,7 @@ def test_run_documents_do_not_overwrite_curated_repository_material(tmp_path: Pa
     reports = tmp_path / "reports"
     docs.mkdir(exist_ok=True)
     reports.mkdir(exist_ok=True)
-    (docs / "RESUME_EVIDENCE.md").write_text("curated resume\n", encoding="utf-8")
+    (docs / "RESEARCH_EVIDENCE.md").write_text("curated evidence\n", encoding="utf-8")
     (docs / "MODEL_CARD.md").write_text("curated model\n", encoding="utf-8")
     (reports / "quantfactorlab_research_report.md").write_text("curated report\n", encoding="utf-8")
 
@@ -163,7 +163,7 @@ def test_run_documents_do_not_overwrite_curated_repository_material(tmp_path: Pa
         source_description="Synthetic test data.",
         reproduction_command="python -m quantfactorlab --config configs/demo.yaml",
     )
-    generate_resume_evidence(
+    generate_research_evidence(
         config,
         run_dir,
         demo_only=True,
@@ -171,10 +171,10 @@ def test_run_documents_do_not_overwrite_curated_repository_material(tmp_path: Pa
     )
     build_model_card(config, [], {}, pd.DataFrame(), uses_real_data=False)
 
-    assert (docs / "RESUME_EVIDENCE.md").read_text(encoding="utf-8") == "curated resume\n"
+    assert (docs / "RESEARCH_EVIDENCE.md").read_text(encoding="utf-8") == "curated evidence\n"
     assert (docs / "MODEL_CARD.md").read_text(encoding="utf-8") == "curated model\n"
     assert (reports / "quantfactorlab_research_report.md").read_text(encoding="utf-8") == "curated report\n"
-    assert (run_dir / "resume_evidence.md").exists()
+    assert (run_dir / "research_evidence.md").exists()
     assert (run_dir / "model_card.md").exists()
     assert (run_dir / "report.md").exists()
 

@@ -15,7 +15,7 @@ from quantfactorlab.data.loader import normalize_raw_columns
 def _log_warning(message: str) -> None:
     """Log and emit a runtime warning for data-quality fallbacks."""
 
-    logging.getLogger("alpha_coursework").warning(message)
+    logging.getLogger("quantfactorlab").warning(message)
     warnings.warn(message, RuntimeWarning, stacklevel=2)
 
 
@@ -115,7 +115,7 @@ def _coerce_bool_flag(series: pd.Series, field_name: str) -> pd.Series:
 
     unknown = ~(text.isin(true_tokens) | text.isin(false_tokens) | text.isna())
     if unknown.any():
-        logging.getLogger("alpha_coursework").info(
+        logging.getLogger("quantfactorlab").info(
             "%s 字段存在无法识别的标记值，将按 False 处理，示例: %s",
             field_name,
             text.loc[unknown].dropna().unique()[:5].tolist(),
@@ -178,7 +178,7 @@ def aggregate_intraday_to_daily(raw: pd.DataFrame, config: Config) -> pd.DataFra
         close, pre_close, volume, amount, vwap, and trade_num when possible.
     """
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     required = {"date", "code", "open", "high", "low", "close", "volume"}
     missing = sorted(required - set(raw.columns))
     if missing:
@@ -254,7 +254,7 @@ def preprocess_daily_data(raw: pd.DataFrame, field_map: FieldMap, config: Config
         Daily DataFrame with a unique (date, symbol) key and canonical columns.
     """
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     standard_required = set(REQUIRED_FIELDS).issubset(raw.columns)
     daily = _coerce_standard_columns(raw) if standard_required else normalize_raw_columns(raw, field_map)
 
@@ -400,7 +400,7 @@ def build_sample_filter(daily: pd.DataFrame, config: Config) -> pd.Series:
         - not limit-up/limit-down when limit data or pre_close rules permit
     """
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     if "is_tradable" not in daily.columns:
         logger.info("is_tradable not found; running preprocess_daily_data-derived filter logic on input.")
         temp = daily.copy()

@@ -9,5 +9,5 @@
 完整运行时建议将数据目录指向本地日行情目录或总数据目录：
 
 ```bash
-python code.py --data-dir "./量化课程数据/data" --strict-data-range
+python code.py --data-dir "<LOCAL_DATA_ROOT>" --strict-data-range
 ```

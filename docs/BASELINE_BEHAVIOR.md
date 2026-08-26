@@ -37,7 +37,7 @@ python scripts/final_checklist.py
 streamlit run src/quantfactorlab/app/streamlit_app.py
 ```
 
-`code.py` 是兼容入口，运行时依赖仓库中的 `src/quantfactorlab/`。若课程最终只提交单个 `code.py`，当前包装器不能脱离 `src/` 独立运行，这是需要在交付前明确处理的兼容性风险。
+`code.py` 是兼容入口，运行时依赖仓库中的 `src/quantfactorlab/`，不能脱离 `src/` 独立运行。
 
 ## 2. CLI 参数和默认值
 
@@ -155,7 +155,7 @@ streamlit run src/quantfactorlab/app/streamlit_app.py
 
 ## 8. 报告生成方式
 
-主流程先由 `generate_report_material` 汇总 CSV 和图表为 Markdown，再调用内置 Word 生成器。`scripts/build_report_docx.py` 提供更完整的正式排版、图片插入和可选 PDF 导出；`scripts/final_checklist.py` 独立检查提交文件、AI 辅助说明、占位文本以及关键模块。
+主流程先由 `generate_report_material` 汇总 CSV 和图表为 Markdown，再调用内置 Word 生成器。`scripts/build_report_docx.py` 提供更完整的正式排版、图片插入和可选 PDF 导出；`scripts/final_checklist.py` 独立检查输出文件、占位文本以及关键模块。
 
 报告生成需要可选依赖 `python-docx`。PDF 转换依赖本机可用的 Word/LibreOffice 等外部能力，不属于纯 Python 基础依赖保证。
 

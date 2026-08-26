@@ -1,4 +1,4 @@
-"""Research report, real-data guide, and resume evidence generation."""
+"""Research report, real-data guide, and traceable evidence generation."""
 
 from __future__ import annotations
 
@@ -91,7 +91,7 @@ python code.py --data-dir "<LOCAL_DATA_ROOT>" --strict-data-range \\
 
 ## 结果边界
 
-每次运行写入 `artifacts/<run_id>/`。只有 `manifest.json` 中 `is_real_data=true`、`completed_full_run=true`，且结果审计没有未解释异常时，表现数字才可进入研究结论或简历。Demo 数据仅用于工程 smoke test。
+每次运行写入 `artifacts/<run_id>/`。只有 `manifest.json` 中 `is_real_data=true`、`completed_full_run=true`，且结果审计没有未解释异常时，表现数字才可进入公开研究结论。Demo 数据仅用于工程 smoke test。
 """,
         encoding="utf-8",
     )
@@ -337,7 +337,7 @@ def generate_research_report(
     return run_report, repository_report
 
 
-def generate_resume_evidence(
+def generate_research_evidence(
     config: Config,
     run_dir: Path,
     *,
@@ -346,14 +346,14 @@ def generate_resume_evidence(
 ) -> Path:
     """Generate traceable evidence cards without promoting Demo performance."""
 
-    repository_path = config.project_root / "docs" / "RESUME_EVIDENCE.md"
+    repository_path = config.project_root / "docs" / "RESEARCH_EVIDENCE.md"
     repository_path.parent.mkdir(parents=True, exist_ok=True)
-    run_path = run_dir / "resume_evidence.md"
+    run_path = run_dir / "research_evidence.md"
     audit = _read_csv(run_dir / "result_anomaly_audit.csv")
     audit_clean = not audit.empty and audit["status"].eq("pass").all()
     status = "approved" if (not demo_only and audit_clean) else "review_required"
     lines = [
-        "# Resume Evidence",
+        "# Research Evidence",
         "",
         f"- Run ID: `{config.run_id}`",
         f"- demo_only: `{'true' if demo_only else 'false'}`",
@@ -363,7 +363,7 @@ def generate_resume_evidence(
     if demo_only:
         lines.extend(
             [
-                "本次只有合成 Demo 结果，禁止把任何模拟收益、RankIC、IR 或回撤写入简历。",
+                "本次只有合成 Demo 结果，禁止把任何模拟收益、RankIC、IR 或回撤写入真实市场结论。",
                 "",
                 "## 待真实运行后填写",
                 "",
@@ -393,9 +393,8 @@ def generate_resume_evidence(
             "- **基线与成本**：不适用，该卡描述数据规模。",
             f"- **来源文件**：`artifacts/{config.run_id}/data_quality.json`。",
             f"- **复现命令**：`{reproduction_command}`",
-            "- **个人完成内容**：数据契约、字段映射、时点合并、质量审计、因子与模型流水线、可追溯产物。",
-            "- **面试追问**：如何处理退市股票、停牌、复权、行业公告日和缺失字段？",
-            "- **不能如何表述**：不能写成数据库覆盖全部 A 股，也不能暗示原始授权数据已公开。",
+            "- **实现范围**：数据契约、字段映射、时点合并、质量审计、因子与模型流水线、可追溯产物。",
+            "- **解释限制**：不能写成数据库覆盖全部 A 股，也不能暗示原始授权数据已公开。",
             "",
             "## 收益口径审计",
             "",
@@ -425,9 +424,8 @@ def generate_resume_evidence(
                     f"- **交易成本**：{cost}。",
                     f"- **来源文件**：`artifacts/{config.run_id}/model_backtest_comparison.csv`。",
                     f"- **复现命令**：`{reproduction_command}`",
-                    "- **个人完成内容**：模型统一接口、严格时间切分、共同股票池回测、成本与换手分析、防泄漏测试和模型卡。",
-                    "- **面试追问**：为何选择该标签？如何证明测试集未参与筛选？成本如何作用于双边换手？",
-                    "- **不能如何表述**：不能称为实盘收益、不能忽略卖空限制、不能把特征重要性说成因果、不能省略审计 warning。",
+                    "- **实现范围**：模型统一接口、严格时间切分、共同股票池回测、成本与换手分析、防泄漏测试和模型卡。",
+                    "- **解释限制**：不能称为实盘收益、不能忽略卖空限制、不能把特征重要性说成因果、不能省略审计 warning。",
                     "",
                 ]
             )
@@ -436,7 +434,7 @@ def generate_resume_evidence(
             [
                 "## 当前使用限制",
                 "",
-                "结果审计仍含 warning 或 fail，因此上述表现数字只是可追溯的研究输出，暂不建议直接写入简历。先查看 `result_anomaly_audit.csv` 并完成解释或修复。",
+                "结果审计仍含 warning 或 fail，因此上述表现数字只是可追溯的研究输出，暂不用于公开研究结论。先查看 `result_anomaly_audit.csv` 并完成解释或修复。",
             ]
         )
     markdown = "\n".join(lines) + "\n"
@@ -449,6 +447,6 @@ def generate_resume_evidence(
 __all__ = [
     "PLACEHOLDER",
     "generate_research_report",
-    "generate_resume_evidence",
+    "generate_research_evidence",
     "write_real_data_run_guide",
 ]

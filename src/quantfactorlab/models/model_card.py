@@ -1,4 +1,4 @@
-"""Machine-readable and recruiter-readable model card generation."""
+"""Machine-readable and human-readable model card generation."""
 
 from __future__ import annotations
 
@@ -94,7 +94,7 @@ def build_model_card(
             "Synthetic Demo performance is not evidence of real A-share alpha.",
         ],
         "appropriate_uses": [
-            "coursework reproduction",
+            "fixed-split research reproduction",
             "factor research",
             "pipeline demonstration",
             "out-of-sample ranking evaluation",
@@ -148,7 +148,7 @@ Input factors are lagged once, winsorized and standardized independently within 
 - Train: {config.train_start} to {config.train_end}.
 - Validation: {config.valid_start} to {config.valid_end}.
 - Test: {config.test_start} to {config.test_end}.
-- Optional walk-forward outputs are separate and never overwrite this fixed coursework split.
+- Optional walk-forward outputs are separate and never overwrite this fixed split.
 
 ## Parameters
 
@@ -175,7 +175,7 @@ Ridge coefficients and nonlinear feature importance describe predictive associat
 
 ## Limitations and use
 
-- Appropriate for coursework reproduction, research diagnostics and pipeline demonstration.
+- Appropriate for fixed-split reproduction, research diagnostics and pipeline demonstration.
 - Not appropriate as a direct live-trading recommendation, causal analysis or capacity guarantee.
 - Top-Bottom is mainly a ranking diagnostic because A-share individual-stock shorting is constrained.
 - Daily data do not model queue priority, exact market impact or intraday execution.

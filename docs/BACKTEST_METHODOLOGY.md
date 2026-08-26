@@ -2,7 +2,7 @@
 
 ## 1. 两种模式
 
-- `legacy`：保留课程项目原有的每日截面 20 组等权回测。该模式用于复现既有结果，默认启用。
+- `legacy`：保留固定的每日截面 20 组等权回测。该模式用于复现既有结果，默认启用。
 - `realistic`：在相同因子、标签和分组规则上增加持仓延续、调仓频率、交易约束、换手和费用。它通过 `--backtest-mode realistic` 单独启用，不覆盖 legacy 文件。
 
 Demo 数据完全由程序合成，仅用于验证功能，不能据此声称因子在真实 A 股市场有效。
@@ -77,4 +77,4 @@ python code.py --config configs/demo.yaml --backtest-mode realistic \
   --rebalance-frequency weekly --max-position-weight 0.05
 ```
 
-realistic 结果写入 `artifacts/<run_id>-<factor_or_model>/tables/`、`figures/` 和 `manifest.json`；课程版 legacy 输出仍写入原 `output/` 目录。
+realistic 结果写入 `artifacts/<run_id>-<factor_or_model>/tables/`、`figures/` 和 `manifest.json`；legacy 兼容输出仍写入原 `output/` 目录。

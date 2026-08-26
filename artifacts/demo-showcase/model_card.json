@@ -295,7 +295,7 @@
     "Synthetic Demo performance is not evidence of real A-share alpha."
   ],
   "appropriate_uses": [
-    "coursework reproduction",
+    "fixed-split research reproduction",
     "factor research",
     "pipeline demonstration",
     "out-of-sample ranking evaluation"

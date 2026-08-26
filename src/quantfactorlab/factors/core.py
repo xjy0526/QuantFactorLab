@@ -324,7 +324,7 @@ def _save_factor_definitions(factor_cols: Sequence[str], config: Config) -> Path
             config.project_root / "artifacts" / config.run_id / "factor_definition.csv",
             None,
         )
-    logging.getLogger("alpha_coursework").info("Factor definition saved to %s", path)
+    logging.getLogger("quantfactorlab").info("Factor definition saved to %s", path)
     return path
 
 
@@ -368,7 +368,7 @@ def compute_price_volume_factors(
         `lag_factors_for_prediction`.
     """
 
-    logger = logging.getLogger("alpha_coursework")
+    logger = logging.getLogger("quantfactorlab")
     df = daily.copy()
     df = _coerce_standard_columns(df)
     df = df.sort_values(["code", "date"]).reset_index(drop=True)
