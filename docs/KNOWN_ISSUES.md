@@ -26,7 +26,7 @@ Top-Bottom 用于评价横截面排序能力。A 股个股做空受融券标的�
 
 ## 6. Streamlit 新版 API 提示
 
-在 Streamlit 1.62 下，当前界面仍会对 `use_container_width` 和 `use_column_width` 输出弃用提示。页面可以正常启动和渲染，但应在相关 API 正式移除前迁移到新版 `width` 参数。
+Streamlit 页面已统一使用 `width="stretch"`，兼容当前 API。未来升级 Streamlit 时仍需由页面契约测试验证所有页面可渲染。
 
 ## 7. PDF 生成依赖外部软件
 

@@ -188,7 +188,7 @@ def show_figure(record: RunRecord, candidates: Sequence[str], caption: str) -> N
     if path is None:
         st.info(f"该 run 尚未生成图表：{caption}")
         return
-    st.image(str(path), caption=caption, use_column_width=True)
+    st.image(str(path), caption=caption, width="stretch")
 
 
 def show_table(frame: pd.DataFrame, columns: Iterable[str] | None = None) -> None:
@@ -198,7 +198,7 @@ def show_table(frame: pd.DataFrame, columns: Iterable[str] | None = None) -> Non
     if columns is not None:
         available = [column for column in columns if column in frame.columns]
         view = frame[available]
-    st.dataframe(view, hide_index=True, use_container_width=True)
+    st.dataframe(view, hide_index=True, width="stretch")
 
 
 def download_csv(frame: pd.DataFrame, filename: str, label: str = "下载 CSV") -> None:

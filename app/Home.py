@@ -60,7 +60,7 @@ flow = pd.DataFrame(
     ],
     columns=["阶段", "模块", "研究产出"],
 )
-st.dataframe(flow, hide_index=True, use_container_width=True)
+st.dataframe(flow, hide_index=True, width="stretch")
 
 left, right = st.columns([1.15, 1])
 with left:
@@ -76,7 +76,7 @@ with left:
             {"项目": "Git commit", "值": run.git_commit[:12]},
         ]
     )
-    st.dataframe(status_frame, hide_index=True, use_container_width=True)
+    st.dataframe(status_frame, hide_index=True, width="stretch")
     download_report(run)
 with right:
     st.subheader("核心用户")
