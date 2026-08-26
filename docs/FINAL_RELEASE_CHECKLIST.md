@@ -11,11 +11,11 @@
 | 公开工程 Demo | 条件通过 | 安装、测试、CLI、Streamlit、SDK、API、Docker 和完整合成 Demo 可运行；公开前仍需处理软件许可证与人工材料复核。 |
 | 简历工程/产品经历 | 通过 | 可引用因子、页面、接口、测试和覆盖率等工程数字，必须注明课程拓展来源和 Demo 性质。 |
 | 简历真实量化表现 | 不通过 | Real run 的复权/收益标签一致性审计失败，收益、RankIC、IR、回撤和模型排名均不可引用。 |
-| 立即切换 Public | 不建议 | 仍有 4 项人工复核，且当前工作树尚未提交；本审计没有修改仓库可见性。 |
+| 立即切换 Public | 不建议 | 发布分支已提交且远端 CI 通过，但仍有 4 项人工复核；本审计没有修改仓库可见性。 |
 
 ## 干净环境复现
 
-为覆盖当前尚未提交的发布候选，审计先把 `git ls-files --cached --others --exclude-standard` 列出的文件写入隔离临时 Git 快照，再从该快照执行本地 clone。该过程不会复制 `.venv`、`output/`、私有 Real artifacts 或本地行情。
+审计阶段为覆盖当时尚未提交的发布候选，先把 `git ls-files --cached --others --exclude-standard` 列出的文件写入隔离临时 Git 快照，再从该快照执行本地 clone。该过程不会复制 `.venv`、`output/`、私有 Real artifacts 或本地行情。
 
 环境：macOS arm64、Python 3.9.6、pip 26.0.1、Docker 29.7.2。
 
@@ -80,6 +80,7 @@ python -m coverage report \
 - 总 coverage：59.15%，超过 55% 门槛。
 - 核心 coverage：84%，超过 75% 门槛。
 - GitHub Actions 的 Ruff、测试和入口检查覆盖 Python 3.9 与 3.11；mypy 以最低支持版本 Python 3.9 作为单一类型门禁，避免不同 pandas-stubs 解析结果制造不一致。Demo 与 Docker 另有独立检查。
+- 远端发布分支 CI 已通过，包括 Python 3.11 完整 Demo、Docker 构建、容器 CLI 和 Streamlit 健康检查。
 
 ## Docker
 
@@ -126,9 +127,8 @@ docker compose config --quiet
 2. 人工检查或移除 `docs/report.pdf` 中的个人信息、私有路径和非授权内容。
 3. 决定是否保留 `docs/results/` 与 `docs/figures/` 的历史 Real 聚合材料；不得把它们当作已验证业绩。
 4. 确认 Git 历史中的作者邮箱可公开，必要时按 GitHub 官方流程处理。
-5. 将当前工作树整理成可审阅 commit，推送后确认 GitHub Actions 实际通过。
-6. 修复真实数据复权/收益口径，在干净 commit 和固定依赖下重跑，再更新研究报告与简历证据。
+5. 修复真实数据复权/收益口径，在干净 commit 和固定依赖下重跑，再更新研究报告与简历证据。
 
 ## 最终判断
 
-当前版本达到“可演示、可测试、可追溯的工程作品集候选”标准，也达到不依赖收益数字的产品/工程简历使用标准；在软件许可证、二进制/历史结果人工复核和远端 CI 未完成前，不建议直接改为 Public。真实量化绩效尚不达到简历使用标准。
+当前版本达到“可演示、可测试、可追溯的工程作品集候选”标准，也达到不依赖收益数字的产品/工程简历使用标准；在软件许可证及二进制/历史结果人工复核完成前，不建议直接改为 Public。真实量化绩效尚不达到简历使用标准。

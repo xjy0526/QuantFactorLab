@@ -39,6 +39,7 @@
 - Ruff check、Ruff format check 和渐进式 mypy 检查通过。
 - Docker 镜像构建、非 root 用户、CLI、Streamlit 健康检查和容器内完整 Demo 运行通过。
 - FastAPI `/health` 与 9 个 OpenAPI 业务路径在 Python 3.9 环境通过。
+- GitHub Actions 发布分支检查通过，覆盖 Python 3.9/3.11、完整 Demo 与 Docker。
 
 ### Known limitations
 
