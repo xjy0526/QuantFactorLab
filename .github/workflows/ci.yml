@@ -29,6 +29,9 @@ jobs:
         run: |
           python -m ruff check .
           python -m ruff format --check src tests app service scripts code.py
+      - name: Type checks for the minimum supported Python
+        if: matrix.python-version == '3.9'
+        run: |
           python -m mypy
       - name: Tests and coverage
         run: |

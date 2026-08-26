@@ -79,7 +79,7 @@ python -m coverage report \
 - pytest：83 passed。
 - 总 coverage：59.15%，超过 55% 门槛。
 - 核心 coverage：84%，超过 75% 门槛。
-- GitHub Actions 配置覆盖 Python 3.9 和 3.11、上述静态检查、测试、Demo 与 Docker。由于当前实现尚未 commit/push，远端 Actions 状态不能声称已通过；本地等价路径已通过。
+- GitHub Actions 的 Ruff、测试和入口检查覆盖 Python 3.9 与 3.11；mypy 以最低支持版本 Python 3.9 作为单一类型门禁，避免不同 pandas-stubs 解析结果制造不一致。Demo 与 Docker 另有独立检查。
 
 ## Docker
 
